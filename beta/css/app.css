@@ -360,6 +360,46 @@ input, select {
 [data-kind][hidden] { display: none; }
 #rate-source { margin-top: -6px; }
 
+/* ---- 清單：提醒與加到日曆 ---- */
+.check-main { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 0; cursor: pointer; }
+.check-main span { display: flex; flex-direction: column; }
+.remind { font-size: 12px; color: var(--accent); }
+.check-row:has(.cal-btn) { align-items: center; }
+.cal-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  min-height: 34px; padding: 2px 10px; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--accent);
+}
+.cal-btn .i { width: 15px; height: 15px; }
+.check-row.editing { flex-direction: column; align-items: stretch; gap: 6px; }
+.check-edit-main { display: flex; gap: 8px; align-items: center; }
+.remind-row { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.remind-row input { min-height: 36px; padding: 2px 6px; font-size: 14px; flex: 1; }
+
+/* ---- 行程：編輯模式 ---- */
+.day-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+button.small { min-height: 34px; padding: 2px 14px; font-size: 14px; }
+button.small.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#edit-day { align-self: flex-start; margin-top: 4px; }
+.stop.editable { grid-template-columns: 36px 1fr auto; cursor: pointer; }
+.stop.editable:active { background: var(--bg); }
+.move { display: flex; flex-direction: column; gap: 4px; }
+.move button { min-height: 34px; min-width: 40px; padding: 0; font-size: 16px; }
+.move button:disabled { opacity: 0.3; }
+.edit-actions { display: flex; gap: 8px; margin-top: 10px; }
+.edit-actions button { flex: 1; gap: 4px; }
+.price-row { display: flex; gap: 6px; }
+.price-row select { flex: none; }
+.price-row input { flex: 1; width: 0; }
+.price-row [hidden], .field [hidden], label.inline[hidden] { display: none; }
+label.inline { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); }
+label.inline input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--accent); }
+textarea {
+  font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; resize: vertical;
+}
+dialog.sheet { max-height: 92vh; overflow-y: auto; }
+
 /* ---- 底部分頁列 ---- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0;

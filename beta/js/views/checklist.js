@@ -5,16 +5,53 @@
 //   → 依分類分組的勾選清單（每組顯示完成數）
 //
 // 一般模式：點一項就打勾／取消，馬上存起來。
-// 編輯模式：每項變成可以改字的輸入框，旁邊有刪除；每組最下面可以新增項目；最下面可以新增分類。
+// 編輯模式：每項變成可以改字的輸入框，旁邊有刪除；下面一行可以設「提醒」日期和時間；
+//           每組最下面可以新增項目；最下面可以新增分類。
+// 有設提醒的項目，一般模式下會顯示「加到日曆」：打開 Google 日曆的新增活動畫面，
+// 標題、時間都填好了，按「儲存」就加進日曆（不會自動同步打勾狀態）。
 //
 // 網址：#/trip/<id>/checklist 顯示全部；#/trip/<id>/checklist/todo 只顯示未完成
-// 資料從哪來：checklistItems（text、category、order、done）
+// 資料從哪來：checklistItems（text、category、order、done、remindAt）
+//   remindAt："2027-02-07"（整天）或 "2027-02-07T09:00"，沒設提醒是 null
 
 import {getByTrip, put, remove} from "../db.js";
-import {esc} from "../util.js";
+import {esc, shortDate} from "../util.js";
 import {svg} from "../icons.js";
 
 let editMode = false;   // 切換分頁再回來時保留編輯狀態
+
+// 提醒時間顯示成「2/7（日）09:00」
+function remindText(r) {
+  const [d, t] = r.split("T");
+  return shortDate(d) + (t ? " " + t : "");
+}
+
+// Google 日曆「新增活動」連結（不需要登入設定，打開後按儲存即可）
+// 有時間：30 分鐘的活動；沒時間：整天活動
+function calendarUrl(trip, item) {
+  const [d, t] = item.remindAt.split("T");
+  const [y, m, day] = d.split("-").map(Number);
+  const pad = (n) => String(n).padStart(2, "0");
+  const stamp = (x, withTime) => `${x.getFullYear()}${pad(x.getMonth() + 1)}${pad(x.getDate())}` +
+    (withTime ? `T${pad(x.getHours())}${pad(x.getMinutes())}00` : "");
+  let dates;
+  if (t) {
+    const [h, mi] = t.split(":").map(Number);
+    const start = new Date(y, m - 1, day, h, mi);
+    dates = stamp(start, true) + "/" + stamp(new Date(start.getTime() + 30 * 60000), true);
+  } else {
+    dates = stamp(new Date(y, m - 1, day), false) + "/" + stamp(new Date(y, m - 1, day + 1), false);
+  }
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text: item.text,
+    dates,
+    ctz: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    details: `${trip.name}・${item.category}
+${location.href.split("#")[0]}`
+  });
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
 
 export async function renderChecklist(el, trip, sub) {
   const items = (await getByTrip("checklistItems", trip.id)).sort((a, b) => a.order - b.order);
@@ -32,15 +69,28 @@ export async function renderChecklist(el, trip, sub) {
   const done = items.filter((i) => i.done).length;
   const pct = items.length ? (done / items.length) * 100 : 0;
 
-  const itemHTML = (i) => editMode ? `
+  const itemHTML = (i) => {
+    const [rd, rt] = (i.remindAt || "").split("T");
+    return editMode ? `
       <div class="check-row editing" data-id="${esc(i.id)}">
-        <input class="check-text" value="${esc(i.text)}" aria-label="項目內容">
-        <button type="button" class="check-del" aria-label="刪除">刪除</button>
+        <div class="check-edit-main">
+          <input class="check-text" value="${esc(i.text)}" aria-label="項目內容">
+          <button type="button" class="check-del" aria-label="刪除">刪除</button>
+        </div>
+        <div class="remind-row">
+          <span>提醒</span>
+          <input type="date" class="check-date" value="${esc(rd || "")}" aria-label="提醒日期">
+          <input type="time" class="check-time" value="${esc(rt || "")}" aria-label="提醒時間（可不填）">
+        </div>
       </div>` : `
-      <label class="check-row" data-id="${esc(i.id)}">
-        <input type="checkbox" ${i.done ? "checked" : ""}>
-        <span>${esc(i.text)}</span>
-      </label>`;
+      <div class="check-row" data-id="${esc(i.id)}">
+        <label class="check-main">
+          <input type="checkbox" ${i.done ? "checked" : ""}>
+          <span>${esc(i.text)}${i.remindAt ? `<small class="remind">提醒 ${remindText(i.remindAt)}</small>` : ""}</span>
+        </label>
+        ${i.remindAt ? `<a class="cal-btn" href="${esc(calendarUrl(trip, i))}" target="_blank" rel="noopener">${svg("calendar")}加到日曆</a>` : ""}
+      </div>`;
+  };
 
   const groupHTML = (g) => {
     const list = todoOnly ? g.items.filter((i) => !i.done) : g.items;
@@ -105,6 +155,16 @@ export async function renderChecklist(el, trip, sub) {
       const gi = items.filter((i) => i.category === g.dataset.category);
       g.querySelector(".check-head .muted").textContent = `${gi.filter((i) => i.done).length}/${gi.length}`;
       el.querySelector(".seg a:last-child").textContent = `未完成 ${items.length - total}`;
+      return;
+    }
+    // 編輯模式：改提醒日期或時間就存（只有時間沒有日期 → 不存）
+    if (box.classList.contains("check-date") || box.classList.contains("check-time")) {
+      const row = box.closest(".check-row");
+      const item = byId(row.dataset.id);
+      const d = row.querySelector(".check-date").value;
+      const t = row.querySelector(".check-time").value;
+      const remindAt = d ? (t ? `${d}T${t}` : d) : null;
+      if (remindAt !== (item.remindAt || null)) Object.assign(item, await put("checklistItems", {...item, remindAt}));
       return;
     }
     // 編輯模式：改完字（離開輸入框）就存
