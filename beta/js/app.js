@@ -4,6 +4,7 @@
 // 3. 路由：依網址 # 後面的部分決定要畫哪個畫面
 //    #/            → 旅程列表（views/trips.js）
 //    #/trip/<id>   → 單趟旅行（views/trip.js），後面可以再接分頁名稱，例如 #/trip/<id>/places
+//    #/trip/<id>/days/2027-02-10 → 行程分頁的某一天
 //    用 # 是因為 GitHub Pages 沒有伺服器端路由，重新整理時才不會 404
 
 import {seedIfEmpty} from "./seed.js";
@@ -18,7 +19,7 @@ async function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
   try {
     if (parts[0] === "trip" && parts[1]) {
-      await renderTrip(app, decodeURIComponent(parts[1]), parts[2] || "days");
+      await renderTrip(app, decodeURIComponent(parts[1]), parts[2] || "days", parts[3]);
     } else {
       await renderTrips(app);
     }

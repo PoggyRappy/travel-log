@@ -12,21 +12,25 @@
 - [x] 匯出／匯入 JSON 備份（在旅程列表下方）
 - [x] 接上 GitHub remote（https://github.com/PoggyRappy/travel-log，Public）、push
 - [x] 開啟 GitHub Pages → https://poggyrappy.github.io/travel-log/beta/（手機打得開）
-- [ ] 手機實測：加到主畫面、飛航模式、版本更新提示
+- [x] 手機實測：加到主畫面、飛航模式離線可用
+- [x] 決定 repo 維持 Public（個人行程照樣放在 repo）
+- [x] 功能 2：每日行程時間軸（`beta/js/views/days.js`），sw 版本 2026-11-29-2
+- [ ] 手機確認功能 2 和「有新版本」更新提示
 
 ## 已知問題
-- service worker 只在電腦的 Claude 內建瀏覽器測過註冊失敗（這個瀏覽器不支援）；離線快取要等部署到 GitHub Pages 後用手機實測。
+- Claude 的內建瀏覽器不支援 service worker，離線和更新提示只能用手機測。
+- 台幣換算是從備註「2026 年報價：…」解析出來的；備註格式不同就只顯示原文、不換算。
+- 「旅行期間自動跳到今天」還沒實際測過（要等 2/9 或改手機日期）。
 - Freedive Academy 的 WhatsApp「+1 555 706 6712」可能是虛構號碼，出發前要查證。
 - 專案放在 OneDrive 資料夾：兩台電腦同時開時，OneDrive 同步可能和 git 衝突。建議用 git push/pull 交換進度，不要靠 OneDrive。
 - 根目錄 `index.html` 目前只會導向 `/beta/`，正式版還沒上線。
 
 ## 下一步
-1. 手機測試 beta：加到主畫面、飛航模式（方法見下）
-2. 決定 repo 公開的問題：個人行程要不要移出 repo
-3. 功能 2：每日行程時間軸（Claude 寫，附白話說明）
+1. 手機確認功能 2，並確認有出現「有新版本」提示
+2. 功能 3：地點清單（點擊開 Google 地圖、撥電話）
 
 ## 手機測試方法
-- iPhone：用 Safari 開 `https://<帳號>.github.io/<repo>/beta/` → 分享 → 加入主畫面
+- iPhone：用 Safari 開 https://poggyrappy.github.io/travel-log/beta/ → 分享 → 加入主畫面
 - Android：用 Chrome 開同一個網址 → 右上選單 → 加到主畫面（或安裝應用程式）
 - 離線：從主畫面開一次 App → 開飛航模式 → 關掉 App 再打開，旅程列表要還在
 - 更新：改 `beta/sw.js` 的 VERSION 並 push → 等 1–2 分鐘 → App 切到背景再回來，上方會出現「有新版本」

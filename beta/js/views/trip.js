@@ -1,25 +1,26 @@
-// views/trip.js：單趟旅行畫面。上方是旅程名稱，底部固定 4 個分頁。
-// 目前 4 個分頁都是佔位畫面，只顯示已經載入幾筆資料；之後一個一個換成真的功能。
-// 網址：#/trip/<id>/<分頁>，分頁是 days、places、expenses、checklist
+// views/trip.js：單趟旅行畫面。上方是旅程名稱，中間是分頁內容，底部固定 4 個分頁。
+// 「行程」分頁交給 views/days.js 畫；其他 3 個還是佔位畫面，只顯示已經載入幾筆資料。
+// 網址：#/trip/<id>/<分頁>/<子項目>
+//   分頁是 days、places、expenses、checklist；子項目目前只有 days 用到（日期）
 
 import {get, countByTrip} from "../db.js";
 import {esc, shortDate} from "../util.js";
+import {renderDays} from "./days.js";
 
 const TABS = [
-  {key: "days", label: "行程", store: "itineraryItems", unit: "筆行程"},
+  {key: "days", label: "行程", render: renderDays},
   {key: "places", label: "地點", store: "places", unit: "個地點"},
   {key: "expenses", label: "記帳", store: "expenses", unit: "筆記帳"},
   {key: "checklist", label: "清單", store: "checklistItems", unit: "項清單"}
 ];
 
-export async function renderTrip(app, tripId, tabKey) {
+export async function renderTrip(app, tripId, tabKey, sub) {
   const trip = await get("trips", tripId);
   if (!trip || trip.deleted) {
     app.innerHTML = `<p class="empty">找不到這趟旅程</p><p class="empty"><a href="#/">回旅程列表</a></p>`;
     return;
   }
   const tab = TABS.find((t) => t.key === tabKey) || TABS[0];
-  const count = await countByTrip(tab.store, tripId);
   const base = "#/trip/" + encodeURIComponent(tripId);
 
   app.innerHTML = `
@@ -29,15 +30,24 @@ export async function renderTrip(app, tripId, tabKey) {
       <div class="trip-dates">${shortDate(trip.startDate)} – ${shortDate(trip.endDate)}</div>
     </header>
 
-    <section class="placeholder">
-      <h2>${tab.label}</h2>
-      <p>尚未完成</p>
-      <p class="hint">已載入 ${count} ${tab.unit}</p>
-    </section>
+    <section id="tab-content"></section>
 
     <nav class="tabbar">
       ${TABS.map((t) => `
         <a href="${base}/${t.key}" class="${t.key === tab.key ? "active" : ""}"
            ${t.key === tab.key ? 'aria-current="page"' : ""}>${t.label}</a>`).join("")}
     </nav>`;
+
+  const content = app.querySelector("#tab-content");
+  if (tab.render) {
+    await tab.render(content, trip, sub);
+  } else {
+    const count = await countByTrip(tab.store, tripId);
+    content.innerHTML = `
+      <div class="placeholder">
+        <h2>${tab.label}</h2>
+        <p>尚未完成</p>
+        <p class="hint">已載入 ${count} ${tab.unit}</p>
+      </div>`;
+  }
 }

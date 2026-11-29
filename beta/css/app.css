@@ -10,6 +10,14 @@
   --accent: #0b6f78;
   --on-accent: #ffffff;
   --radius: 14px;
+  /* 行程類別的顏色 */
+  --c-fly: #4a5a86;
+  --c-move: #2b6cb0;
+  --c-sea: #0a8188;
+  --c-see: #4b8a2b;
+  --c-eat: #c0602a;
+  --c-stay: #7a52b8;
+  --c-warn: #c2412d;
   --tabbar-h: 60px;
   font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   color-scheme: light dark;
@@ -23,6 +31,13 @@
     --line: #24363c;
     --accent: #5cc3ca;
     --on-accent: #0b1519;
+    --c-fly: #9aa9d6;
+    --c-move: #6aa7ea;
+    --c-sea: #4fc6cc;
+    --c-see: #8cc96a;
+    --c-eat: #f0995f;
+    --c-stay: #b393ec;
+    --c-warn: #f2846f;
   }
 }
 
@@ -95,6 +110,89 @@ button, .button {
   text-align: center;
 }
 .placeholder p { margin: 6px 0 0; }
+
+/* ---- 行程：日期列（左右滑動，捲動時固定在上方）---- */
+.day-strip {
+  position: sticky; top: env(safe-area-inset-top); z-index: 5;
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  background: var(--bg);
+  padding: 6px 0 10px;
+}
+.day-strip::-webkit-scrollbar { display: none; }
+.day-strip a {
+  flex: none; min-width: 56px; min-height: 48px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink);
+  font-size: 15px; font-weight: 600; line-height: 1.2;
+}
+.day-strip small { font-size: 11px; font-weight: 400; color: var(--muted); }
+.day-strip a.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.day-strip a.active small { color: inherit; opacity: 0.85; }
+
+/* ---- 行程：當天標題 ---- */
+.day-head { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 12px; }
+.day-date { font-size: 13px; font-weight: 600; color: var(--accent); }
+.day-head p { margin: 0; color: var(--muted); }
+
+/* ---- 提醒框 ---- */
+.alert {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 11px 13px; margin-bottom: 12px; border-radius: 12px; font-size: 15px;
+  background: color-mix(in srgb, var(--c-warn) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c-warn) 30%, var(--surface));
+}
+.alert .i { color: var(--c-warn); margin-top: 3px; }
+
+/* ---- 圖示（線條 SVG）---- */
+svg.i {
+  width: 18px; height: 18px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ---- 行程：時間軸 ---- */
+.timeline {
+  list-style: none; margin: 0; padding: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.stop {
+  display: grid; grid-template-columns: 36px 1fr; gap: 12px;
+  padding: 12px 14px; border-top: 1px solid var(--line);
+}
+.stop:first-child { border-top: 0; }
+.stop-ico {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center;
+  color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--surface));
+}
+.stop-ico .i { width: 19px; height: 19px; }
+.stop-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.stop-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.stop-time { font-size: 13px; font-weight: 600; color: var(--muted); min-width: 40px; font-variant-numeric: tabular-nums; }
+.stop-title { font-weight: 700; }
+.badge {
+  font-size: 11px; color: var(--c); border: 1px solid var(--c);
+  border-radius: 999px; padding: 0 6px; line-height: 1.6;
+}
+.stop-desc { font-size: 14px; color: var(--muted); }
+.stop-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 32px; padding: 3px 10px; border-radius: 8px;
+  font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+a.pill { color: var(--accent); }
+.pill .i { width: 14px; height: 14px; }
+.pill.price { font-variant-numeric: tabular-nums; }
+.pill .twd { color: var(--muted); }
+
+/* ---- 行程：其他注意事項（可展開）---- */
+.day-notes {
+  margin-top: 12px; padding: 0 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.day-notes summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
+.day-notes ul { margin: 0 0 12px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
 
 /* ---- 底部分頁列 ---- */
 .tabbar {
