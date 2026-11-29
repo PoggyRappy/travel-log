@@ -28,3 +28,6 @@ export function shortDate(s) {
   const d = parseDate(s);
   return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）`;
 }
+
+// Google 地圖搜尋連結（不需要 API 金鑰）
+export const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);

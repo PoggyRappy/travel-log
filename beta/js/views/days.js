@@ -11,25 +11,11 @@
 //   沒有日期時：旅行期間跳到今天，其他時候顯示第一天
 
 import {getByTrip} from "../db.js";
-import {esc, today, shortDate, daysBetween, parseDate} from "../util.js";
+import {esc, today, shortDate, daysBetween, parseDate, mapsUrl} from "../util.js";
+import {svg} from "../icons.js";
+import {priceHTML} from "../price.js";
 
-// ---- 類別 → 圖示與顏色 ----
-// 圖示是 24x24 的 SVG 線條；顏色對應 app.css 裡的 --c-xxx 變數
-const ICON = {
-  fly: '<path d="M3 12.5l17-7-5.5 15-2.8-6.2z"/><path d="M11.7 14.3L20 5.5"/>',
-  car: '<path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/>',
-  bike: '<circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M6 17h7l3-8h3"/><path d="M13 17l-2-6H8"/>',
-  boat: '<path d="M3 15h18l-2.5 4.5h-13z"/><path d="M6 15V10h12v5"/><path d="M12 10V5"/>',
-  sea: '<path d="M3 9h12a3 3 0 010 6h-1.5l-1.5-1.5L10.5 15H6a3 3 0 01-3-3z"/><path d="M20 15V5"/><path d="M3 20c2 0 2-1 4.5-1s2.5 1 4.5 1 2-1 4.5-1 2.5 1 4.5 1"/>',
-  see: '<path d="M3 19l6-10 4 6 2-3 6 7z"/><circle cx="17" cy="6" r="1.8"/>',
-  eat: '<path d="M7 3v18M5 3v5a2 2 0 004 0V3"/><path d="M16.5 3c-2 2-2 7 0 8.5V21"/>',
-  stay: '<path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 00-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.6"/>',
-  money: '<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/>',
-  pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/>',
-  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>',
-  warn: '<path d="M12 4l9.5 16h-19z"/><path d="M12 10v4.5M12 17.3v.2"/>',
-  dot: '<circle cx="12" cy="12" r="3"/>'
-};
+// ---- 類別 → 圖示與顏色（顏色對應 app.css 裡的 --c-xxx 變數）----
 const CATEGORY = {
   "航班": {icon: "fly", color: "fly"},
   "交通": {icon: "car", color: "move"},
@@ -41,32 +27,6 @@ const CATEGORY = {
   "住宿": {icon: "stay", color: "stay"},
   "換錢": {icon: "money", color: "fly"}
 };
-const svg = (name) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[name] || ICON.dot}</svg>`;
-
-// ---- 價格 ----
-// 備註裡的報價長這樣：「2026 年報價：約 ₱150–300」「2026 年報價：US$225」
-// 這裡把它拆出幣別和金額，用旅程匯率換算台幣。認不出來的備註就照原文顯示。
-const SYMBOL = {"₱": "PHP", "US$": "USD"};
-function parsePrice(note) {
-  const m = /^2026 年報價：(約 )?(₱|US\$)([\d,]+)(?:–([\d,]+))?$/.exec(note || "");
-  if (!m) return null;
-  const num = (s) => Number(s.replace(/,/g, ""));
-  const min = num(m[3]);
-  return {est: !!m[1], symbol: m[2], currency: SYMBOL[m[2]], min, max: m[4] ? num(m[4]) : min};
-}
-const fmt = (n) => Math.round(n).toLocaleString("en-US");
-const range = (a, b) => fmt(a) + (Math.round(b) !== Math.round(a) ? "–" + fmt(b) : "");
-
-function priceHTML(note, rates) {
-  if (!note) return "";
-  const p = parsePrice(note);
-  if (!p) return `<span class="pill">${esc(note)}</span>`;   // 例如「已付」
-  const rate = rates?.[p.currency];
-  const twd = rate ? `<span class="twd">≈ NT$${range(p.min * rate, p.max * rate)}</span>` : "";
-  return `<span class="pill price">${p.est ? "約 " : ""}${p.symbol}${range(p.min, p.max)} ${twd}</span>`;
-}
-
-const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
 // ---- 一個行程項目 ----
 function itemHTML(item, rates) {

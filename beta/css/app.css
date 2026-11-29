@@ -194,6 +194,39 @@ a.pill { color: var(--accent); }
 .day-notes summary { padding: 12px 0; font-weight: 600; cursor: pointer; }
 .day-notes ul { margin: 0 0 12px; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
 
+/* ---- 地點：類型篩選（沿用日期列的樣式，按鈕改成橫向文字）---- */
+.chips a { flex-direction: row; gap: 4px; padding: 0 14px; font-weight: 500; }
+.chips small { font-size: 12px; }
+
+/* ---- 地點：分組與卡片 ---- */
+.place-group { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 18px; }
+.place-group h2 { font-size: 16px; color: var(--muted); font-weight: 600; }
+.place {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px;
+}
+.place-head { display: flex; gap: 12px; align-items: center; }
+.place-title { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.place-title h3 { margin: 0; font-size: 16px; }
+.place-days { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.place-note p { margin: 0; font-size: 14px; color: var(--muted); }
+.place-note p.check { color: var(--c-warn); }
+.contact {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 14px; border-top: 1px dashed var(--line); padding-top: 6px;
+}
+.contact span { min-width: 0; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+button.copy { min-height: 32px; padding: 2px 12px; font-size: 13px; flex: none; }
+.template { border-top: 1px dashed var(--line); padding-top: 6px; }
+.template summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 4px 0; }
+.template button.copy { margin: 6px 0; }
+.template pre {
+  margin: 0; white-space: pre-wrap; font-size: 13px; line-height: 1.6;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px;
+}
+
 /* ---- 底部分頁列 ---- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0;

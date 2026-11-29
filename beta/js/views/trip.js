@@ -1,15 +1,16 @@
 // views/trip.js：單趟旅行畫面。上方是旅程名稱，中間是分頁內容，底部固定 4 個分頁。
-// 「行程」分頁交給 views/days.js 畫；其他 3 個還是佔位畫面，只顯示已經載入幾筆資料。
+// 「行程」交給 views/days.js、「地點」交給 views/places.js；其他 2 個還是佔位畫面。
 // 網址：#/trip/<id>/<分頁>/<子項目>
-//   分頁是 days、places、expenses、checklist；子項目目前只有 days 用到（日期）
+//   分頁是 days、places、expenses、checklist；子項目：days 是日期、places 是類型
 
 import {get, countByTrip} from "../db.js";
 import {esc, shortDate} from "../util.js";
 import {renderDays} from "./days.js";
+import {renderPlaces} from "./places.js";
 
 const TABS = [
   {key: "days", label: "行程", render: renderDays},
-  {key: "places", label: "地點", store: "places", unit: "個地點"},
+  {key: "places", label: "地點", render: renderPlaces},
   {key: "expenses", label: "記帳", store: "expenses", unit: "筆記帳"},
   {key: "checklist", label: "清單", store: "checklistItems", unit: "項清單"}
 ];
