@@ -343,6 +343,23 @@ input, select {
 .check-new-group { flex-wrap: wrap; border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px; }
 .check-new-group input { flex: 1 1 140px; }
 
+/* ---- 記帳：換錢、匯率來源 ---- */
+.notice {
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; font-size: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--ink);
+}
+.exp-cur .neg, .exp-row .warn { color: var(--c-warn); }
+.exp-row.exchange .exp-row-main b { font-weight: 500; }
+.form-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kind-seg { min-width: 150px; }
+.kind-seg label { text-align: center; padding: 6px 0; border-radius: 8px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.kind-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.kind-seg label:has(input:checked) { background: var(--surface); color: var(--ink); font-weight: 600; }
+.kind-seg label:has(input:disabled:not(:checked)) { opacity: 0.4; }
+[data-kind] { display: flex; flex-direction: column; gap: 12px; }
+[data-kind][hidden] { display: none; }
+#rate-source { margin-top: -6px; }
+
 /* ---- 底部分頁列 ---- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0;

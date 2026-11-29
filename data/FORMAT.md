@@ -87,10 +87,18 @@
 | date | 文字 | `YYYY-MM-DD` |
 | amount | 數字 | 原幣金額 |
 | currency | 文字 | 幣別代碼 |
-| rate | 數字 | 記帳當下對台幣的匯率；台幣 = amount × rate |
-| category | 文字 | 類別 |
-| payment | 文字 | 付款方式 |
+| rate | 數字 | 1 單位原幣 = 多少台幣；台幣 = amount × rate |
+| rateSource | 文字或 null | 匯率怎麼來的：market（那天市場匯率）、card（市場匯率＋刷卡手續費）、cash（換錢均價）、estimate（暫估，連網後自動更新）、manual（手動） |
+| rateDate | 文字或 null | 匯率是哪一天的 |
+| category | 文字 | 類別（換錢沒有） |
+| payment | 文字 | 付款方式：現金／信用卡／其他（換錢沒有） |
 | note | 文字或 null | 備註 |
+| kind | 文字或沒有 | 換錢紀錄填 `exchange`；一般支出不用填 |
+| fromCurrency / fromAmount / fromRate | 文字／數字／數字 | 換錢才有：付出的幣別、金額、那天對台幣的匯率 |
+
+換錢紀錄的 currency／amount 是換到的外幣，rate = fromAmount × fromRate ÷ amount（實際換到的匯率），不算進花費。
+
+trips 另有兩個欄位：`cardFee`（刷卡手續費，0.015 = 1.5%）、`ratesDate`（rates 是哪天抓的）。
 
 ## checklistItems
 
