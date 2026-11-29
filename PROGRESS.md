@@ -10,7 +10,8 @@
 - [x] `/beta/` PWA 骨架：manifest、service worker、IndexedDB、hash 路由、圖示
 - [x] 功能 1：旅程列表 → 點進單趟旅行（4 個分頁目前是佔位畫面）
 - [x] 匯出／匯入 JSON 備份（在旅程列表下方）
-- [ ] 接上 GitHub remote、push、開啟 GitHub Pages
+- [x] 接上 GitHub remote（https://github.com/PoggyRappy/travel-log，Public）、push
+- [ ] 開啟 GitHub Pages → https://poggyrappy.github.io/travel-log/beta/
 - [ ] 手機實測：加到主畫面、飛航模式、版本更新提示
 
 ## 已知問題
@@ -20,7 +21,7 @@
 - 根目錄 `index.html` 目前只會導向 `/beta/`，正式版還沒上線。
 
 ## 下一步
-1. 給 Claude GitHub repo 網址 → 接 remote、push → 開啟 GitHub Pages
+1. 在 GitHub 的 Settings → Pages 開啟 GitHub Pages（main、/ (root)）
 2. 手機測試 beta（方法見下）
 3. 功能 2：每日行程時間軸（Claude 寫，附白話說明）
 
