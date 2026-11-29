@@ -360,6 +360,34 @@ input, select {
 [data-kind][hidden] { display: none; }
 #rate-source { margin-top: -6px; }
 
+/* ---- 地圖 ---- */
+.map-wrap { position: relative; margin-bottom: 10px; }
+.map {
+  height: 300px; border-radius: var(--radius); border: 1px solid var(--line);
+  isolation: isolate;   /* Leaflet 圖層的 z-index 很高，包起來才不會蓋過分頁列 */
+}
+.map[hidden] { display: none; }
+.map-msg { margin: 0; padding: 14px; text-align: center; color: var(--muted); font-size: 14px;
+  background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+.map-msg[hidden] { display: none; }
+.map-pin span {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  color: #fff; font-weight: 700; font-size: 13px; border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.map .leaflet-popup-content { font-size: 14px; line-height: 1.5; }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; margin-bottom: 10px; border-radius: 12px; font-weight: 600;
+  background: var(--accent); color: var(--on-accent);
+}
+.nav-btn .i { width: 18px; height: 18px; }
+.place .place-head { align-items: flex-start; }
+.place-title { flex: 1; }
+.place-addr { font-size: 13px; color: var(--muted); }
+.stop-no { font-size: 15px; }
+.place .stop-actions button.pill { min-height: 32px; font: inherit; font-size: 13px; color: var(--accent); }
+.place { margin-bottom: 10px; }
+
 /* ---- 清單：提醒與加到日曆 ---- */
 .check-main { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 0; cursor: pointer; }
 .check-main span { display: flex; flex-direction: column; }
@@ -402,6 +430,7 @@ dialog.sheet { max-height: 92vh; overflow-y: auto; }
 
 /* ---- 底部分頁列 ---- */
 .tabbar {
+  z-index: 20;
   position: fixed; left: 0; right: 0; bottom: 0;
   display: grid; grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));

@@ -22,18 +22,19 @@ Poggy 的個人旅行平台：每趟旅行都能在這裡查行程與資訊、�
 - Trip：名稱, 國家/地區, 開始日, 結束日, 主要幣別, 匯率 rates（對台幣，可多種，例如 {PHP:0.52, USD:32}）, 預算 budget[類別, 說明, 最低, 最高], 注意事項 notes[], 封面
 - DayPlan：日期, 標題, 摘要, 提醒 alert, 注意事項 notes[]
 - ItineraryItem：日期, 順序 order, 時間（文字，可填「晚餐」「下午」）, 類別（航班/交通/機車/船/潛水/景點/吃飯/住宿/換錢）, 標題, 說明, 地圖搜尋文字, placeId（可空）, 連結[], 重點 key, 備註
-- Place：名稱, 類型（住宿/餐廳/潛水店/景點/交通/其他）, 地圖搜尋文字, 聯絡方式 contacts[種類, 值], 連結[], 備註
+- Place：名稱, 類型（住宿/餐廳/潛水店/景點/交通/其他）, 地圖搜尋文字, 地址 address, 座標 lat／lng（OpenStreetMap 查的，查不到填 null）, 聯絡方式 contacts[種類, 值], 連結[], 備註
 - Expense：日期, 金額, 幣別, 匯率 rate（那天的匯率）, 匯率來源 rateSource（market／card／cash／estimate／manual）, 匯率日期 rateDate, 類別, 付款方式, 備註 → 台幣 = 金額 × rate
   - 換錢也存在 Expense：kind = "exchange", 付出 fromCurrency／fromAmount／fromRate, 換到 currency／amount, rate = 付出台幣 ÷ 換到外幣；不算花費
   - 現金付外幣用換錢均價；刷卡用市場匯率 ＋ 手續費 trip.cardFee（預設 1.5%）；匯率來源見 `js/rates.js`
-- ChecklistItem：項目, 分類, 順序, 是否完成
+- ChecklistItem：項目, 分類, 順序, 是否完成, 提醒時間 remindAt（"2027-02-07" 或 "2027-02-07T09:00"，可加到 Google 日曆）
 - JournalEntry：tripId, 日期, 文字, 照片(壓縮後存本機)
 - DiveLog：tripId, 日期, 潛點, 最大深度, 潛水時間, 水溫, 能見度, 看到的生物, 備註
 
 資料轉換規則：
 - 價格寫進備註，前面加「2026 年報價：」，不建立成記帳資料
 - 潛水店的詢價訊息範本放進該店的備註；資料來源連結放進旅程注意事項
-- 原始資料沒有的欄位填 null，不要自己編
+- 原始資料沒有的欄位填 null，不要自己編（座標也一樣，查不到就留 null，讓使用者在 App 裡補）
+- 初始資料之後補新欄位時，`js/seed.js` 的 patchFromSeed 會補進手機裡的舊資料（改 PATCH_VERSION 觸發）
 
 ## 功能優先順序
 第一版（1/31 前）：

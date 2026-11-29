@@ -76,6 +76,8 @@
 | name | 文字 | 名稱 |
 | type | 文字 | 住宿／餐廳／潛水店／景點／交通／其他 |
 | mapQuery | 文字或 null | Google 地圖搜尋文字 |
+| address | 文字或 null | 地址 |
+| lat / lng | 數字或 null | 座標（緯度、經度），地圖分頁用；查不到填 null |
 | contacts | 陣列 | `{type, value}`，type 例如 電話、WhatsApp、Email、Instagram |
 | links | 陣列 | `{label, url}` |
 | note | 文字或 null | 備註，可多行 |
@@ -108,6 +110,7 @@ trips 另有兩個欄位：`cardFee`（刷卡手續費，0.015 = 1.5%）、`rate
 | category | 文字 | 分類 |
 | order | 數字 | 排序 |
 | done | true / false | 是否完成 |
+| remindAt | 文字或 null | 提醒時間：`YYYY-MM-DD`（整天）或 `YYYY-MM-DDTHH:MM` |
 
 ## 請 AI 整理新旅程時
 

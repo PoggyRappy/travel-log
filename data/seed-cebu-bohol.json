@@ -904,9 +904,16 @@
         {
           "label": "查最新價",
           "url": "https://www.divingpanglao.com/scuba-discovery"
+        },
+        {
+          "label": "官網",
+          "url": "https://divingpanglao.com"
         }
       ],
-      "note": "2/13 DSD・跟瘋猴同區\n離住處最近；可能要填醫療問卷。\n2026 年報價：₱3,500\n訊息範本（DSD）：\nHi! I'd like to book a Discover Scuba Diving session for 1 person on the morning of Feb 13, 2027.\nI'm staying at Mad Monkey Panglao. I fly out on Feb 14 at 19:35 – is a morning dive OK for that?\nPlease let me know the price, what's included, and how to pay the deposit. Thank you!"
+      "note": "2/13 DSD・跟瘋猴同區\n離住處最近；可能要填醫療問卷。\n2026 年報價：₱3,500\n訊息範本（DSD）：\nHi! I'd like to book a Discover Scuba Diving session for 1 person on the morning of Feb 13, 2027.\nI'm staying at Mad Monkey Panglao. I fly out on Feb 14 at 19:35 – is a morning dive OK for that?\nPlease let me know the price, what's included, and how to pay the deposit. Thank you!",
+      "lat": 9.5522063,
+      "lng": 123.7626358,
+      "address": "Scuba Kings Academy, Anos Fonacier Circumferential Road, Niño Darong, Daorong, Danao"
     },
     {
       "id": "cebu-p-freedive-academy-panglao",
@@ -932,7 +939,10 @@
           "url": "https://www.freediveacademy.com/home/"
         }
       ],
-      "note": "2/12 自潛・首選\n一日體驗約 US$225、初階課約 US$417。初階課幾乎天天開，標示有中文教練；評價樣本少，先用文字確認退款條件。\n2026 年報價：US$225\n訊息範本（自潛）：\nHi! I'm a solo traveler staying at Mad Monkey Panglao (Danao) from Feb 10–14, 2027.\nI'd like a freediving session with an instructor on Feb 12.\nI've done the AIDA 2 course but haven't passed yet – equalization at depth is my main issue (I'm practicing BTV/VTO hands-free).\nCould you tell me:\n1) price for a half-day / full-day coaching session (incl. gear, fees, pickup?)\n2) whether I could complete my AIDA 2 with you, and the cost\n3) deposit and cancellation policy\nThanks!\n（需確認）WhatsApp +1 555 開頭可能是虛構號碼，出發前再查"
+      "note": "2/12 自潛・首選\n一日體驗約 US$225、初階課約 US$417。初階課幾乎天天開，標示有中文教練；評價樣本少，先用文字確認退款條件。\n2026 年報價：US$225\n訊息範本（自潛）：\nHi! I'm a solo traveler staying at Mad Monkey Panglao (Danao) from Feb 10–14, 2027.\nI'd like a freediving session with an instructor on Feb 12.\nI've done the AIDA 2 course but haven't passed yet – equalization at depth is my main issue (I'm practicing BTV/VTO hands-free).\nCould you tell me:\n1) price for a half-day / full-day coaching session (incl. gear, fees, pickup?)\n2) whether I could complete my AIDA 2 with you, and the cost\n3) deposit and cancellation policy\nThanks!\n（需確認）WhatsApp +1 555 開頭可能是虛構號碼，出發前再查",
+      "lat": null,
+      "lng": null,
+      "address": null
     },
     {
       "id": "cebu-p-blue-freedom-apnea",
@@ -962,7 +972,10 @@
           "url": "https://bluefreedomapnea.com/?p=9420"
         }
       ],
-      "note": "2/12 自潛・備選\nNapaling fun dive 含 GoPro，2 人成行，一個人要問能不能併團。\n2026 年報價：₱1,900"
+      "note": "2/12 自潛・備選\nNapaling fun dive 含 GoPro，2 人成行，一個人要問能不能併團。\n2026 年報價：₱1,900",
+      "lat": 9.5672164,
+      "lng": 123.8061363,
+      "address": "Blue Freedom Apnea, Anos Fonacier Circumferential Road, Purok 7, Libaong, Panglao"
     },
     {
       "id": "cebu-p-sugbo-sentro-larsian",
@@ -974,7 +987,10 @@
       "mapQuery": "Sugbo Sentro Fuente Osmeña Cebu City",
       "contacts": [],
       "links": [],
-      "note": "宿霧・2/9 晚餐\n烤肉串、puso 飯包。\n2026 年報價：約 ₱150–300"
+      "note": "宿霧・2/9 晚餐\n烤肉串、puso 飯包。\n2026 年報價：約 ₱150–300",
+      "lat": 10.3094746,
+      "lng": 123.8916929,
+      "address": "Sugbo Sentro, Santa Cruz, Camputhaw, Cebu City"
     },
     {
       "id": "cebu-p-colon",
@@ -986,7 +1002,10 @@
       "mapQuery": "Colon Street Cebu City",
       "contacts": [],
       "links": [],
-      "note": "宿霧・Astrotel 旁\n炸物、天婦羅，每樣的價格。\n2026 年報價：₱10–50"
+      "note": "宿霧・Astrotel 旁\n炸物、天婦羅，每樣的價格。\n2026 年報價：₱10–50",
+      "lat": 10.2958445,
+      "lng": 123.8973718,
+      "address": "Colon Street, Saremaa, Kalubihan, Duljo Fatima, Cebu City"
     },
     {
       "id": "cebu-p-bohol-bee-farm",
@@ -997,8 +1016,16 @@
       "type": "餐廳",
       "mapQuery": "Bohol Bee Farm Dauis",
       "contacts": [],
-      "links": [],
-      "note": "Dauis・2/10 午餐\n有機料理、海景露台，離瘋猴近。\n2026 年報價：約 ₱400–700"
+      "links": [
+        {
+          "label": "官網",
+          "url": "https://boholbeefarm.com/thehive/"
+        }
+      ],
+      "note": "Dauis・2/10 午餐\n有機料理、海景露台，離瘋猴近。\n2026 年報價：約 ₱400–700",
+      "lat": 9.5759515,
+      "lng": 123.8266714,
+      "address": "Bohol Bee Farm Resort, Anos Fonacier Circumferential Road, Dao, Dauis, Bohol"
     },
     {
       "id": "cebu-p-gavroche",
@@ -1009,8 +1036,16 @@
       "type": "餐廳",
       "mapQuery": "Gavroche Alona Beach Panglao",
       "contacts": [],
-      "links": [],
-      "note": "Alona・早餐\n菲式、法式早餐套餐，出海或上課前吃。\n2026 年報價：約 ₱135–300"
+      "links": [
+        {
+          "label": "官網",
+          "url": "http://gavroche.ph"
+        }
+      ],
+      "note": "Alona・早餐\n菲式、法式早餐套餐，出海或上課前吃。\n2026 年報價：約 ₱135–300",
+      "lat": 9.5511208,
+      "lng": 123.7723498,
+      "address": "Gavroche, Anos Fonacier Circumferential Road, Niño Darong, Daorong, Tawala"
     },
     {
       "id": "cebu-p-trudis",
@@ -1021,8 +1056,16 @@
       "type": "餐廳",
       "mapQuery": "Trudi's Place Alona Beach Panglao",
       "contacts": [],
-      "links": [],
-      "note": "Alona・晚餐\n菲式家常菜、海景、便宜啤酒。\n2026 年報價：約 ₱200–350"
+      "links": [
+        {
+          "label": "官網",
+          "url": "www.trudis-place.com"
+        }
+      ],
+      "note": "Alona・晚餐\n菲式家常菜、海景、便宜啤酒。\n2026 年報價：約 ₱200–350",
+      "lat": 9.548311,
+      "lng": 123.7714869,
+      "address": "Trudis Place Resort and Restaurant, Promenade, Alona Beach, Tawala, Panglao"
     },
     {
       "id": "cebu-p-alona-seaside-grill",
@@ -1034,7 +1077,10 @@
       "mapQuery": "Alona Seaside Grill Panglao",
       "contacts": [],
       "links": [],
-      "note": "Alona・晚餐\n菲式烤肉，附近 Ging Gings、Pyramid 也是同價位。\n2026 年報價：₱200–300"
+      "note": "Alona・晚餐\n菲式烤肉，附近 Ging Gings、Pyramid 也是同價位。\n2026 年報價：₱200–300",
+      "lat": null,
+      "lng": null,
+      "address": null
     },
     {
       "id": "cebu-p-giuseppe",
@@ -1046,7 +1092,10 @@
       "mapQuery": "Giuseppe Pizzeria Panglao",
       "contacts": [],
       "links": [],
-      "note": "Alona・2/13 午餐\n義式披薩、義大利麵，想換口味時去。\n2026 年報價：約 ₱300–500"
+      "note": "Alona・2/13 午餐\n義式披薩、義大利麵，想換口味時去。\n2026 年報價：約 ₱300–500",
+      "lat": 9.5578961,
+      "lng": 123.7747554,
+      "address": "Giuseppe, Purok 7, Tawala, Panglao, Bohol"
     },
     {
       "id": "cebu-p-sm-city-cebu",
@@ -1058,7 +1107,10 @@
       "mapQuery": "SM City Cebu",
       "contacts": [],
       "links": [],
-      "note": "宿霧・2/14 午餐\n離碼頭近，連鎖餐廳多。\n2026 年報價：約 ₱200–400"
+      "note": "宿霧・2/14 午餐\n離碼頭近，連鎖餐廳多。\n2026 年報價：約 ₱200–400",
+      "lat": 10.3127726,
+      "lng": 123.9168978,
+      "address": "SM City Cebu, Juan Luna Avenue, Mabolo, Cebu City"
     },
     {
       "id": "cebu-p-taoyuan-t1",
@@ -1070,7 +1122,10 @@
       "mapQuery": "Taoyuan International Airport Terminal 1",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 25.08093,
+      "lng": 121.23655,
+      "address": "桃園機場第一航廈, 航站南路, 大園區, 桃園市"
     },
     {
       "id": "cebu-p-mactan-airport",
@@ -1081,8 +1136,16 @@
       "type": "交通",
       "mapQuery": "Mactan-Cebu International Airport",
       "contacts": [],
-      "links": [],
-      "note": null
+      "links": [
+        {
+          "label": "官網",
+          "url": "https://mciaa.gov.ph/"
+        }
+      ],
+      "note": null,
+      "lat": 10.3103399,
+      "lng": 123.9793061,
+      "address": "Mactan–Cebu International Airport, Madrid Street, Aldea del Sol, Soong 1, Bankal"
     },
     {
       "id": "cebu-p-astrotel",
@@ -1094,7 +1157,10 @@
       "mapQuery": "Astrotel Cebu, 179 Osmeña Blvd, Cebu City",
       "contacts": [],
       "links": [],
-      "note": "最晚 23:30 辦入住"
+      "note": "最晚 23:30 辦入住",
+      "lat": 10.2962556,
+      "lng": 123.8987598,
+      "address": "Astrotel / Cebu Hallmark Hotel, Osmeña Boulevard, Kalubihan, Duljo Fatima, Cebu City"
     },
     {
       "id": "cebu-p-cebu-pier1",
@@ -1106,7 +1172,10 @@
       "mapQuery": "Cebu Pier 1 OceanJet terminal",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 10.29254,
+      "lng": 123.90811,
+      "address": "Cebu Pier 1, Quezon Boulevard, Carreta, Cebu City"
     },
     {
       "id": "cebu-p-money-changer",
@@ -1118,7 +1187,10 @@
       "mapQuery": "Portside Money Changer Cebu Pier 1",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 10.29254,
+      "lng": 123.90811,
+      "address": "Cebu Pier 1 碼頭內（座標用碼頭位置）"
     },
     {
       "id": "cebu-p-mad-monkey",
@@ -1135,7 +1207,10 @@
           "url": "https://madmonkeyhostels.com/panglao"
         }
       ],
-      "note": null
+      "note": null,
+      "lat": 9.546869,
+      "lng": 123.7564397,
+      "address": "Mad Monkey Panglao, Santo Niño, Daorong, Danao, Panglao"
     },
     {
       "id": "cebu-p-hinagdanan",
@@ -1147,7 +1222,10 @@
       "mapQuery": "Hinagdanan Cave Dauis Bohol",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 9.6254616,
+      "lng": 123.8009212,
+      "address": "Hinagdanan Cave, Anos Fonacier Circumferential Road, San Vicente, San Agustin, Bingag"
     },
     {
       "id": "cebu-p-alona-beach",
@@ -1159,7 +1237,10 @@
       "mapQuery": "Alona Beach Panglao",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 9.5484479,
+      "lng": 123.7733915,
+      "address": "Alona Beach, Tawala, Panglao, Bohol"
     },
     {
       "id": "cebu-p-balicasag",
@@ -1176,7 +1257,10 @@
           "url": "https://www.klook.com/activity/5616-island-hopping-bohol/"
         }
       ],
-      "note": null
+      "note": null,
+      "lat": 9.517292,
+      "lng": 123.6843841,
+      "address": "Balicasag Island, Poblacion, Panglao, Bohol"
     },
     {
       "id": "cebu-p-virgin-island",
@@ -1188,7 +1272,10 @@
       "mapQuery": "Virgin Island Panglao Bohol",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 9.5559531,
+      "lng": 123.7165149,
+      "address": "Virgin Island, Panglao, Bohol"
     },
     {
       "id": "cebu-p-napaling",
@@ -1200,7 +1287,10 @@
       "mapQuery": "Napaling Reef Panglao",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": null,
+      "lng": null,
+      "address": null
     },
     {
       "id": "cebu-p-tarsier",
@@ -1217,7 +1307,10 @@
           "url": "https://bohol-philippines.com/attractions/tarsier-sanctuary-corella/"
         }
       ],
-      "note": null
+      "note": null,
+      "lat": 9.6915276,
+      "lng": 123.9525551,
+      "address": "Philippine Tarsier Sanctuary, Tagbilaran City - Corella - Sikatuna - Loboc Road, Poblacion Ⅰ, Poblacion Ⅱ, Canapnapan"
     },
     {
       "id": "cebu-p-chocolate-hills",
@@ -1234,7 +1327,10 @@
           "url": "https://bohol-philippines.com/chocolate-hills/"
         }
       ],
-      "note": "約 8:30–17:30 開放"
+      "note": "約 8:30–17:30 開放",
+      "lat": 9.7987699,
+      "lng": 124.1673398,
+      "address": "Chocolate Hills Complex, Poblacion Norte, Carmen, Bohol"
     },
     {
       "id": "cebu-p-bilar-forest",
@@ -1246,7 +1342,10 @@
       "mapQuery": "Bilar Man-Made Forest",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 9.6674639,
+      "lng": 124.0840671,
+      "address": "Man Made Forest, Loay Interior Road, Quinoguitan, Bohol"
     },
     {
       "id": "cebu-p-tagbilaran-port",
@@ -1258,7 +1357,10 @@
       "mapQuery": "Tagbilaran City Tourist Port",
       "contacts": [],
       "links": [],
-      "note": null
+      "note": null,
+      "lat": 9.6484086,
+      "lng": 123.8459228,
+      "address": "Tagbilaran, Tagbilaran Wharf Road, Port of Tagbilaran, Poblacion 2, Booy"
     }
   ],
   "expenses": [],
