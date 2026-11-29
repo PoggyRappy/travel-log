@@ -22,7 +22,7 @@
 ## 下一步
 1. 給 Claude GitHub repo 網址 → 接 remote、push → 開啟 GitHub Pages
 2. 手機測試 beta（方法見下）
-3. 功能 2：每日行程時間軸（Poggy 練習寫畫面，Claude 審）
+3. 功能 2：每日行程時間軸（Claude 寫，附白話說明）
 
 ## 手機測試方法
 - iPhone：用 Safari 開 `https://<帳號>.github.io/<repo>/beta/` → 分享 → 加入主畫面

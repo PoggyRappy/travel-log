@@ -53,5 +53,5 @@ Poggy 的個人旅行平台：每趟旅行都能在這裡查行程與資訊、�
 - 畫面上的說明文字要簡短
 - beta 版用 IndexedDB「travel-log-beta」、快取名稱開頭「tl-beta-」；正式版用「travel-log」、「tl-」
 - 初始資料和新旅程都用 `data/FORMAT.md` 的 JSON 格式；初始資料用固定 id，重複匯入時覆蓋
-- 分工：service worker、IndexedDB、版本更新由 Claude 寫並解釋；各分頁畫面和 CSS 由 Poggy 練習寫，Claude 審
+- 分工：程式全部由 Claude 寫；Poggy 負責看懂。每個功能做完要附白話說明：改了哪些檔、每個檔在做什麼、資料怎麼流動
 - push 到 GitHub 前要先問過
