@@ -1,6 +1,6 @@
 // views/trip.js：單趟旅行畫面。上方是旅程名稱，中間是分頁內容，底部固定 4 個分頁。
 // 每個分頁交給各自的檔案畫：
-//   行程 → views/days.js、地點 → views/places.js、記帳 → views/expenses.js、清單 → views/checklist.js
+//   行程 → views/days.js、地圖 → views/places.js、記帳 → views/expenses.js、清單 → views/checklist.js
 // 網址：#/trip/<id>/<分頁>/<子項目>
 //   子項目：days 是日期、places 是類型、checklist 是 todo（只看未完成）
 
@@ -13,7 +13,7 @@ import {renderChecklist} from "./checklist.js";
 
 const TABS = [
   {key: "days", label: "行程", render: renderDays},
-  {key: "places", label: "地點", render: renderPlaces},
+  {key: "places", label: "地圖", render: renderPlaces},
   {key: "expenses", label: "記帳", render: renderExpenses},
   {key: "checklist", label: "清單", render: renderChecklist}
 ];

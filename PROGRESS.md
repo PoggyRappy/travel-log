@@ -27,7 +27,8 @@
 - [x] 第二輪 3／5：App 圖示改成 logo A「旅字＋航線」（各尺寸 PNG 用瀏覽器畫出，產生器在 scratchpad，沒放進 repo）
 - [x] 第二輪 4／5：清單項目可設提醒時間，「加到日曆」打開 Google 日曆新增活動（不同步打勾）
 - [x] 第二輪 5／5：「地點」改成「地圖」分頁：Leaflet＋OpenStreetMap，選日期顯示當天編號路線、Google 地圖導航整天路線、地址、官網、編輯地點（補座標、官網、電話）；初始資料補了 23 個地點的座標與地址
-- [ ] 手機確認 beta（sw 2026-11-30-1）的第二輪全部功能，再搬到正式版
+- [x] 第二輪五項搬到正式版（sw 2026-11-30-1），正式版首頁圖示改用 icons/favicon-32.png
+- [ ] 手機正式版：刪掉舊圖示、重新加入主畫面，確認新圖示與第二輪功能
 
 ## 已知問題
 - Claude 的內建瀏覽器不支援 service worker，離線和更新提示只能用手機測。
@@ -43,9 +44,9 @@
 - 在這個中文 OneDrive 路徑下，Node 的 `fs.cpSync` 會讓程式直接結束，所以 `tools/release.js` 改用逐檔複製。
 
 ## 下一步
-1. 手機在 beta 確認：記帳匯率、換錢、編輯行程、地圖、清單加到日曆、新圖示（要刪掉主畫面圖示重新加入才會換）
-2. 確認後 `node tools/release.js` 搬到正式版，並把根目錄 index.html 的 favicon 改成 icons/favicon-32.png
-3. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill（在地圖分頁按「編輯」貼座標）
+1. 手機正式版重新加入主畫面（新圖示），走一遍第二輪功能，匯出一份備份
+2. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill（地圖分頁按「編輯」貼座標）
+3. 第二版其他功能：旅行日記（含照片）、潛水日誌、Firebase 同步
 
 ## 手機測試方法
 - iPhone：用 Safari 開網址 → 分享 → 加入主畫面

@@ -343,8 +343,94 @@ input, select {
 .check-new-group { flex-wrap: wrap; border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px; }
 .check-new-group input { flex: 1 1 140px; }
 
+/* ---- 記帳：換錢、匯率來源 ---- */
+.notice {
+  margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; font-size: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--ink);
+}
+.exp-cur .neg, .exp-row .warn { color: var(--c-warn); }
+.exp-row.exchange .exp-row-main b { font-weight: 500; }
+.form-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.kind-seg { min-width: 150px; }
+.kind-seg label { text-align: center; padding: 6px 0; border-radius: 8px; color: var(--muted); font-size: 14px; cursor: pointer; }
+.kind-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.kind-seg label:has(input:checked) { background: var(--surface); color: var(--ink); font-weight: 600; }
+.kind-seg label:has(input:disabled:not(:checked)) { opacity: 0.4; }
+[data-kind] { display: flex; flex-direction: column; gap: 12px; }
+[data-kind][hidden] { display: none; }
+#rate-source { margin-top: -6px; }
+
+/* ---- 地圖 ---- */
+.map-wrap { position: relative; margin-bottom: 10px; }
+.map {
+  height: 300px; border-radius: var(--radius); border: 1px solid var(--line);
+  isolation: isolate;   /* Leaflet 圖層的 z-index 很高，包起來才不會蓋過分頁列 */
+}
+.map[hidden] { display: none; }
+.map-msg { margin: 0; padding: 14px; text-align: center; color: var(--muted); font-size: 14px;
+  background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+.map-msg[hidden] { display: none; }
+.map-pin span {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  color: #fff; font-weight: 700; font-size: 13px; border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+}
+.map .leaflet-popup-content { font-size: 14px; line-height: 1.5; }
+.nav-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; margin-bottom: 10px; border-radius: 12px; font-weight: 600;
+  background: var(--accent); color: var(--on-accent);
+}
+.nav-btn .i { width: 18px; height: 18px; }
+.place .place-head { align-items: flex-start; }
+.place-title { flex: 1; }
+.place-addr { font-size: 13px; color: var(--muted); }
+.stop-no { font-size: 15px; }
+.place .stop-actions button.pill { min-height: 32px; font: inherit; font-size: 13px; color: var(--accent); }
+.place { margin-bottom: 10px; }
+
+/* ---- 清單：提醒與加到日曆 ---- */
+.check-main { display: flex; gap: 12px; align-items: flex-start; flex: 1; min-width: 0; cursor: pointer; }
+.check-main span { display: flex; flex-direction: column; }
+.remind { font-size: 12px; color: var(--accent); }
+.check-row:has(.cal-btn) { align-items: center; }
+.cal-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  min-height: 34px; padding: 2px 10px; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--accent);
+}
+.cal-btn .i { width: 15px; height: 15px; }
+.check-row.editing { flex-direction: column; align-items: stretch; gap: 6px; }
+.check-edit-main { display: flex; gap: 8px; align-items: center; }
+.remind-row { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.remind-row input { min-height: 36px; padding: 2px 6px; font-size: 14px; flex: 1; }
+
+/* ---- 行程：編輯模式 ---- */
+.day-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+button.small { min-height: 34px; padding: 2px 14px; font-size: 14px; }
+button.small.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#edit-day { align-self: flex-start; margin-top: 4px; }
+.stop.editable { grid-template-columns: 36px 1fr auto; cursor: pointer; }
+.stop.editable:active { background: var(--bg); }
+.move { display: flex; flex-direction: column; gap: 4px; }
+.move button { min-height: 34px; min-width: 40px; padding: 0; font-size: 16px; }
+.move button:disabled { opacity: 0.3; }
+.edit-actions { display: flex; gap: 8px; margin-top: 10px; }
+.edit-actions button { flex: 1; gap: 4px; }
+.price-row { display: flex; gap: 6px; }
+.price-row select { flex: none; }
+.price-row input { flex: 1; width: 0; }
+.price-row [hidden], .field [hidden], label.inline[hidden] { display: none; }
+label.inline { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink); }
+label.inline input { width: 20px; height: 20px; min-height: 0; padding: 0; accent-color: var(--accent); }
+textarea {
+  font: inherit; font-size: 16px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; resize: vertical;
+}
+dialog.sheet { max-height: 92vh; overflow-y: auto; }
+
 /* ---- 底部分頁列 ---- */
 .tabbar {
+  z-index: 20;
   position: fixed; left: 0; right: 0; bottom: 0;
   display: grid; grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));

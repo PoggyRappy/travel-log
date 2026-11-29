@@ -7,7 +7,7 @@
 //    #/trip/<id>/days/2027-02-10 → 行程分頁的某一天
 //    用 # 是因為 GitHub Pages 沒有伺服器端路由，重新整理時才不會 404
 
-import {seedIfEmpty} from "./seed.js";
+import {seedIfEmpty, patchFromSeed} from "./seed.js";
 import {renderTrips} from "./views/trips.js";
 import {renderTrip} from "./views/trip.js";
 import {esc} from "./util.js";
@@ -69,6 +69,7 @@ async function start() {
   setupServiceWorker();
   try {
     await seedIfEmpty();
+    await patchFromSeed();   // 把初始資料新補的欄位（地點座標等）補進舊資料
   } catch (err) {
     console.error(err);   // 沒網路又沒快取時會失敗，下次開啟會再試
   }
