@@ -7,9 +7,17 @@
 // 3. 要發布新版：改 VERSION。瀏覽器發現 sw.js 內容變了，會在背景裝新版，
 //    裝好後 App 顯示「有新版本」，使用者按「更新」才切換（見 js/app.js）。
 // 4. 新版啟用時（activate），刪掉舊版本的快取。
+//
+// 正式版和 beta 用同一份 sw.js，靠所在網址分辨（和 js/config.js 一樣）：
+//   正式版 /travel-log/sw.js       快取名稱 tl-main-<版本>
+//   beta   /travel-log/beta/sw.js  快取名稱 tl-beta-<版本>
+// 正式版管的範圍是整個 /travel-log/，也包含 /beta/，所以正式版要刻意不碰 /beta/ 底下的請求，
+// 也只讀寫自己的快取，兩邊才不會互相干擾。
 
-const VERSION = "2026-11-29-5";
-const CACHE = "tl-beta-" + VERSION;   // beta 的快取一律以 tl-beta- 開頭，不會動到正式版的快取
+const VERSION = "2026-11-29-7";
+const IS_BETA = self.location.pathname.includes("/beta/");
+const PREFIX = IS_BETA ? "tl-beta-" : "tl-main-";
+const CACHE = PREFIX + VERSION;
 
 const FILES = [
   "./",
@@ -17,6 +25,7 @@ const FILES = [
   "./manifest.json",
   "./css/app.css",
   "./js/app.js",
+  "./js/config.js",
   "./js/util.js",
   "./js/icons.js",
   "./js/price.js",
@@ -33,8 +42,12 @@ const FILES = [
   "./icons/apple-touch-icon.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "../data/seed-cebu-bohol.json"
+  (IS_BETA ? "../" : "./") + "data/seed-cebu-bohol.json"
 ];
+
+// 正式版：/travel-log/beta/ 開頭的網址交給 beta 自己處理
+const BETA_PATH = new URL("beta/", self.registration.scope).pathname;
+const isBetaRequest = (url) => !IS_BETA && url.pathname.startsWith(BETA_PATH);
 
 self.addEventListener("install", (event) => {
   // cache: "reload" 確保抓到的是伺服器上最新的檔案，不是瀏覽器的舊快取
@@ -47,11 +60,10 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  // 只刪自己這一邊的舊快取（正式版刪 tl-main-、beta 刪 tl-beta-）
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k.startsWith("tl-beta-") && k !== CACHE).map((k) => caches.delete(k))
-      )
+      Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -66,14 +78,18 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;   // 外部網站（Google 地圖等）不經過快取
+  if (isBetaRequest(url)) return;               // 正式版不管 beta 的檔案
 
   event.respondWith(
-    caches.match(req, {ignoreSearch: true}).then((hit) => {
+    caches.open(CACHE).then(async (cache) => {
+      const hit = await cache.match(req, {ignoreSearch: true});
       if (hit) return hit;
-      return fetch(req).catch(() =>
+      try {
+        return await fetch(req);
+      } catch {
         // 離線又沒有快取：如果是開頁面，就回 App 首頁
-        req.mode === "navigate" ? caches.match("./index.html") : Response.error()
-      );
+        return req.mode === "navigate" ? (await cache.match("./index.html")) : Response.error();
+      }
     })
   );
 });

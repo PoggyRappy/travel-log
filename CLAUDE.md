@@ -51,7 +51,9 @@ Poggy 的個人旅行平台：每趟旅行都能在這裡查行程與資訊、�
 - 每次收工前更新 `PROGRESS.md`：做到哪、已知問題、下一步
 - 開工時先 `git pull`，並讀 `PROGRESS.md`
 - 畫面上的說明文字要簡短
-- beta 版用 IndexedDB「travel-log-beta」、快取名稱開頭「tl-beta-」；正式版用「travel-log」、「tl-」
+- beta 版用 IndexedDB「travel-log-beta」、快取名稱開頭「tl-beta-」；正式版用「travel-log」、「tl-main-」。程式靠網址有沒有 `/beta/` 自動判斷（`js/config.js`、`sw.js`），兩邊程式檔完全一樣
+- 只改 `beta/` 裡的程式；搬到正式版用 `node tools/release.js`（複製 css、js、icons、sw.js 到根目錄）。`index.html`、`manifest.json` 兩邊各自維護，只差 App 名稱
+- 每次要讓手機拿到新版，都要改 `beta/sw.js` 的 VERSION
 - 初始資料和新旅程都用 `data/FORMAT.md` 的 JSON 格式；初始資料用固定 id，重複匯入時覆蓋
 - 分工：程式全部由 Claude 寫；Poggy 負責看懂。每個功能做完要附白話說明：改了哪些檔、每個檔在做什麼、資料怎麼流動
 - push 到 GitHub 前要先問過

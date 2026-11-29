@@ -3,8 +3,10 @@
 // IndexedDB 是瀏覽器內建的資料庫，資料存在手機本機，離線也讀得到。
 // 一個資料庫裡有好幾個「資料表」（object store），每筆資料用 id 當鑰匙。
 // IndexedDB 原本的寫法是事件回呼，這裡包成 Promise，用的時候可以寫 await。
+// 資料庫名稱由 config.js 決定：正式版 travel-log、beta travel-log-beta，兩邊資料互不影響。
 
-const DB_NAME = "travel-log-beta";   // 正式版會改成 "travel-log"，兩邊資料互不影響
+import {DB_NAME} from "./config.js";
+
 const DB_VERSION = 1;                // 之後要加資料表或索引時，把這個數字加 1
 
 // 資料表名稱和 data/FORMAT.md 的陣列名稱一樣
@@ -26,8 +28,22 @@ function open() {
         if (name !== "trips") store.createIndex("tripId", "tripId");
       }
     };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const db = req.result;
+      // 別的分頁（例如新版 App）要升級或刪除資料庫時，這個舊連線要主動關掉，
+      // 不然對方會一直卡住、畫面一片空白。關掉後下次讀寫會自動重新打開。
+      db.onversionchange = () => {
+        db.close();
+        dbPromise = null;
+      };
+      resolve(db);
+    };
+    req.onerror = () => {
+      dbPromise = null;
+      reject(req.error);
+    };
+    // 被別的分頁的舊連線擋住：印出來方便除錯（對方關掉後會自動繼續）
+    req.onblocked = () => console.warn("資料庫被其他開著的 App 分頁占用，請關掉其他分頁");
   });
   return dbPromise;
 }

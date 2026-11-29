@@ -3,8 +3,7 @@
 
 import {dumpAll} from "./db.js";
 import {importData} from "./backup.js";
-
-const SEED_URL = "../data/seed-cebu-bohol.json";
+import {SEED_URL} from "./config.js";
 
 // 資料庫是空的才匯入。回傳 true 表示這次有匯入。
 export async function seedIfEmpty() {

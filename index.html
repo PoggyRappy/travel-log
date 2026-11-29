@@ -1,1 +1,32 @@
-<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=beta/"><title>旅行記錄</title><a href="beta/">正式版還沒上線，前往 beta 版</a>
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>旅行記錄</title>
+  <meta name="theme-color" content="#0b6f78">
+  <!-- iPhone 加到主畫面用 -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="旅行記錄">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- 正式版。和 beta/index.html 只差在名稱；程式檔由 tools/release.js 從 beta 複製過來 -->
+
+  <!-- 有新版本時出現的提示列 -->
+  <div id="update-bar" class="update-bar" hidden>
+    <span>有新版本</span>
+    <button type="button" id="update-btn">更新</button>
+  </div>
+
+  <!-- 所有畫面都畫在這裡，由 js/app.js 依網址切換 -->
+  <main id="app"></main>
+
+  <!-- type="module"：瀏覽器原生的模組載入，不需要 build -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

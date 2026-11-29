@@ -14,6 +14,7 @@
 import {getByTrip, put, remove} from "../db.js";
 import {esc, today, shortDate} from "../util.js";
 import {svg} from "../icons.js";
+import {STORAGE_PREFIX} from "../config.js";
 
 // 類別：名稱要和旅程預算（trip.budget）的 category 一樣，才能對應預算
 const CATEGORIES = [
@@ -27,7 +28,7 @@ const CATEGORIES = [
 const catOf = (name) => CATEGORIES.find((c) => c.name === name) || CATEGORIES[CATEGORIES.length - 1];
 const PAYMENTS = ["現金", "信用卡", "其他"];
 const SYMBOL = {PHP: "₱", USD: "US$", TWD: "NT$", JPY: "¥", EUR: "€"};
-const LAST_KEY = "tl-beta-expense-last";   // 記住上次用的幣別和付款方式
+const LAST_KEY = STORAGE_PREFIX + "expense-last";   // 記住上次用的幣別和付款方式
 
 // ---- 數字與換算 ----
 const sym = (cur) => SYMBOL[cur] || cur + " ";
