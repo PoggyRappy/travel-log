@@ -1,0 +1,123 @@
+/* app.css：全站樣式。手機直式優先，單手操作：主要按鈕放在畫面下半部。 */
+
+/* ---- 顏色與字型（改這裡就能換整體配色）---- */
+:root {
+  --bg: #f2f5f6;
+  --surface: #ffffff;
+  --ink: #14262e;
+  --muted: #61747c;
+  --line: #dfe6e8;
+  --accent: #0b6f78;
+  --on-accent: #ffffff;
+  --radius: 14px;
+  --tabbar-h: 60px;
+  font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1519;
+    --surface: #121f24;
+    --ink: #e4ecee;
+    --muted: #93a6ad;
+    --line: #24363c;
+    --accent: #5cc3ca;
+    --on-accent: #0b1519;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  /* 避開 iPhone 瀏海和底部橫條 */
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right))
+           calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 16px) max(16px, env(safe-area-inset-left));
+}
+main { max-width: 640px; margin: 0 auto; }
+a { color: var(--accent); text-decoration: none; }
+h1, h2 { margin: 0; line-height: 1.3; }
+h1 { font-size: 24px; }
+h2 { font-size: 18px; }
+
+button, .button {
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;            /* 手指好按的最小高度 */
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* ---- 頁首 ---- */
+.page-head { padding: 20px 0 16px; display: flex; flex-direction: column; gap: 4px; }
+.back { font-size: 15px; align-self: flex-start; padding: 4px 0; }
+
+/* ---- 旅程列表 ---- */
+.trip-list { display: flex; flex-direction: column; gap: 12px; }
+.trip-card {
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  color: var(--ink);
+}
+.trip-card:active { transform: scale(0.99); }
+.trip-card-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.trip-region { color: var(--muted); }
+.trip-status { color: var(--accent); font-weight: 600; }
+.trip-dates { color: var(--muted); font-size: 14px; }
+
+/* ---- 備份 ---- */
+.backup { margin-top: 32px; display: flex; flex-direction: column; gap: 10px; }
+.backup .row { display: flex; gap: 10px; flex-wrap: wrap; }
+.hint { color: var(--muted); font-size: 13px; margin: 0; }
+.empty, .error { color: var(--muted); text-align: center; padding: 32px 0; margin: 0; }
+.error { color: #c2412d; }
+
+/* ---- 佔位畫面 ---- */
+.placeholder {
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 32px 16px;
+  text-align: center;
+}
+.placeholder p { margin: 6px 0 0; }
+
+/* ---- 底部分頁列 ---- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.tabbar a {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 15px;
+}
+.tabbar a.active { color: var(--accent); font-weight: 700; }
+
+/* ---- 有新版本的提示列 ---- */
+.update-bar {
+  position: sticky; top: env(safe-area-inset-top); z-index: 10;
+  margin: 8px 0 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--accent); color: var(--on-accent);
+  border-radius: 12px; padding: 8px 8px 8px 16px;
+}
+.update-bar[hidden] { display: none; }
+.update-bar button { min-height: 36px; background: var(--on-accent); color: var(--accent); border: 0; }

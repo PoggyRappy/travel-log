@@ -1,0 +1,459 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>宿霧邦勞潛水行程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: travel-pass — compact header with exchange-rate pill, sticky tab bar, one panel at a time; every stop is a row with a category-colored icon, place link and ₱ / NT$ price */
+:root{
+  --bg:#f2f5f6; --surface:#ffffff; --ink:#14262e; --muted:#61747c; --line:#dfe6e8; --soft:#f6f9fa;
+  --accent:#0b6f78;
+  --c-fly:#4a5a86; --c-move:#2b6cb0; --c-sea:#0a8188; --c-see:#4b8a2b; --c-eat:#c0602a; --c-stay:#7a52b8; --c-warn:#c2412d;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1519; --surface:#121f24; --ink:#e4ecee; --muted:#93a6ad; --line:#24363c; --soft:#172a30; --accent:#5cc3ca;
+  --c-fly:#9aa9d6; --c-move:#6aa7ea; --c-sea:#4fc6cc; --c-see:#8cc96a; --c-eat:#f0995f; --c-stay:#b393ec; --c-warn:#f2846f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1519; --surface:#121f24; --ink:#e4ecee; --muted:#93a6ad; --line:#24363c; --soft:#172a30; --accent:#5cc3ca;
+  --c-fly:#9aa9d6; --c-move:#6aa7ea; --c-sea:#4fc6cc; --c-see:#8cc96a; --c-eat:#f0995f; --c-stay:#b393ec; --c-warn:#f2846f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+a{color:var(--accent);text-decoration:none}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance}
+h1{font-size:22px;font-weight:700}
+h2{font-size:19px;font-weight:700}
+h3{font-size:15px;font-weight:700}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{display:flex;flex-direction:column;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.top .sub{font-size:13px;color:var(--muted)}
+.rate{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 6px 4px 12px;font-size:13px}
+.rate input{width:58px;border:1px solid var(--line);border-radius:6px;padding:2px 4px;font:600 13px var(--mono);color:var(--ink);background:var(--soft)}
+.rate label{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c)}
+
+/* tabs */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:6px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-inline:-2px}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;min-width:52px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:5px 10px;font:500 14px var(--body);cursor:pointer}
+.tab small{font-size:11px;color:var(--muted);line-height:1.2}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.tab[aria-selected="true"] small{color:inherit;opacity:.85}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* panel */
+section.panel{display:flex;flex-direction:column;gap:14px}
+.phead{display:flex;flex-direction:column;gap:4px}
+.phead .date{font:600 12px var(--mono);color:var(--accent);letter-spacing:.06em}
+.phead p{margin:0;color:var(--muted)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+
+/* stops */
+.stops{display:flex;flex-direction:column}
+.stop{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 14px;border-top:1px solid var(--line)}
+.stop:first-child{border-top:0}
+.ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+.ico svg.i{width:20px;height:20px}
+.sbody{min-width:0;display:flex;flex-direction:column;gap:4px}
+.srow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.time{font:600 12px var(--mono);color:var(--muted);min-width:42px}
+.stitle{font-weight:700}
+.stop.key .stitle::after{content:"重點";margin-left:6px;font-size:11px;font-weight:500;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 6px;vertical-align:2px}
+.how{font-size:13px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;border-radius:8px;padding:3px 8px;border:1px solid var(--line);color:var(--ink);background:var(--soft)}
+.pill svg.i{width:14px;height:14px}
+a.pill{color:var(--accent)}
+.price{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;display:inline-flex;gap:6px;align-items:baseline}
+.price .twd{color:var(--muted)}
+.price .twd b{color:var(--ink);font-weight:600}
+
+/* alerts + details */
+.alert{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:14px;background:color-mix(in srgb,var(--c-warn) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c-warn) 30%,var(--surface))}
+.alert svg.i{color:var(--c-warn);margin-top:2px}
+details.more{padding:2px 14px}
+details.more summary{cursor:pointer;padding:10px 0;font-weight:500;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"＋";color:var(--muted)}
+details.more[open] summary::after{content:"－"}
+details.more ul{margin:0 0 12px;padding-left:1.1em;display:flex;flex-direction:column;gap:6px;font-size:14px}
+
+/* overview */
+.daygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.daycard{text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.daycard .date{font:600 12px var(--mono);color:var(--accent)}
+.daycard .icons{display:flex;gap:4px}
+.daycard .icons span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+.daycard .icons svg.i{width:15px;height:15px}
+.daycard .sum{font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--c-sea) 18%,var(--surface));overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--c-sea)}
+.barlab{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--muted)}
+.pad{padding:14px;display:flex;flex-direction:column;gap:8px}
+.budget{display:flex;flex-direction:column}
+.brow{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.brow:first-child{border-top:0}
+.brow .ico{width:34px;height:34px;border-radius:9px}
+.brow .ico svg.i{width:17px;height:17px}
+.brow .amt{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.brow .amt b{display:block;font-size:14px}
+.brow .what{min-width:0;font-size:13px;color:var(--muted)}
+.brow .what b{display:block;color:var(--ink);font-size:14px}
+.brow.total{background:color-mix(in srgb,var(--accent) 8%,var(--surface));border-radius:0 0 14px 14px}
+
+/* cards (shops, food) */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .hd{display:flex;gap:10px;align-items:center}
+.card .hd .ico{width:34px;height:34px;border-radius:9px}
+.card .hd .ico svg.i{width:17px;height:17px}
+.card .tag{font-size:12px;color:var(--muted)}
+.card p{margin:0;font-size:13px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;border-top:1px dashed var(--line);padding-top:7px}
+.contact span{min-width:0;overflow-wrap:anywhere}
+button.copy{flex:none;border:1px solid var(--line);background:var(--soft);color:var(--accent);border-radius:8px;padding:3px 10px;font:500 12px var(--body);cursor:pointer}
+pre{margin:0;white-space:pre-wrap;font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px}
+
+/* checklist */
+.group{display:flex;flex-direction:column;gap:6px}
+.glabel{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.glabel .ico{width:28px;height:28px;border-radius:8px}
+.glabel .ico svg.i{width:15px;height:15px}
+.glabel .cnt{margin-left:auto;font:12px var(--mono);color:var(--muted);font-weight:500}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:9px 14px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
+.check label:first-child{border-top:0}
+.check input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+footer{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+footer ul{margin:0;padding-left:1.1em}
+@media (max-width:420px){.stop{grid-template-columns:34px 1fr;gap:10px;padding:11px 12px}.stop .ico{width:34px;height:34px;border-radius:9px}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fly" viewBox="0 0 24 24"><path d="M3 12.5l17-7-5.5 15-2.8-6.2z"/><path d="M11.7 14.3L20 5.5"/></symbol>
+  <symbol id="boat" viewBox="0 0 24 24"><path d="M3 15h18l-2.5 4.5h-13z"/><path d="M6 15V10h12v5"/><path d="M12 10V5"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="7.5" cy="16.5" r="1.6"/><circle cx="16.5" cy="16.5" r="1.6"/></symbol>
+  <symbol id="bike" viewBox="0 0 24 24"><circle cx="6" cy="17" r="2.6"/><circle cx="18" cy="17" r="2.6"/><path d="M6 17h7l3-8h3"/><path d="M13 17l-2-6H8"/></symbol>
+  <symbol id="sea" viewBox="0 0 24 24"><path d="M3 9h12a3 3 0 010 6h-1.5l-1.5-1.5L10.5 15H6a3 3 0 01-3-3z"/><path d="M20 15V5"/><path d="M3 20c2 0 2-1 4.5-1s2.5 1 4.5 1 2-1 4.5-1 2.5 1 4.5 1"/></symbol>
+  <symbol id="see" viewBox="0 0 24 24"><path d="M3 19l6-10 4 6 2-3 6 7z"/><circle cx="17" cy="6" r="1.8"/></symbol>
+  <symbol id="eat" viewBox="0 0 24 24"><path d="M7 3v18M5 3v5a2 2 0 004 0V3"/><path d="M16.5 3c-2 2-2 7 0 8.5V21"/></symbol>
+  <symbol id="stay" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 00-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.6"/></symbol>
+  <symbol id="money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 14.5h2"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></symbol>
+  <symbol id="warn" viewBox="0 0 24 24"><path d="M12 4l9.5 16h-19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a3 3 0 016 0v2"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <div>
+        <h1>宿霧＋邦勞潛水行程</h1>
+        <div class="sub mono">2027.02.09 – 02.14 · 6 天 5 夜</div>
+      </div>
+      <div class="rate" title="改匯率，所有台幣估價會跟著更新">
+        <label for="rate-php">₱1 = NT$</label><input id="rate-php" type="number" step="0.01" min="0.1" max="2" inputmode="decimal">
+        <label for="rate-usd">US$1 =</label><input id="rate-usd" type="number" step="0.1" min="10" max="60" inputmode="decimal">
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="行程分頁" id="tabs"></nav>
+  <main id="panels"></main>
+
+  <footer>
+    <span>價格為 2026 年查到的公告與店家報價，不是即時價格；有「查最新價」的項目點進去看當下價格。台幣是用上方匯率換算的估計值，<a href="https://www.wise.com/us/currency-converter/php-to-twd-rate" target="_blank" rel="noopener">查今天匯率</a>後可以自己改。</span>
+    <ul id="sources"></ul>
+  </footer>
+</div>
+
+<script>
+const CAT = {
+  fly:{name:"航班",c:"--c-fly"}, move:{name:"交通",c:"--c-move"}, bike:{name:"機車",c:"--c-move"},
+  boat:{name:"船",c:"--c-move"}, sea:{name:"潛水／海",c:"--c-sea"}, see:{name:"景點",c:"--c-see"},
+  eat:{name:"吃飯",c:"--c-eat"}, stay:{name:"住宿",c:"--c-stay"}, money:{name:"換錢",c:"--c-fly"}
+};
+const ICON = {fly:"fly",move:"car",bike:"bike",boat:"boat",sea:"sea",see:"see",eat:"eat",stay:"stay",money:"money"};
+const svg = (id) => `<svg class="i"><use href="#${id}"/></svg>`;
+const ico = (cat, cls="ico") => `<span class="${cls}" style="--c:var(${CAT[cat].c})">${svg(ICON[cat])}</span>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+const LINK = {
+  ferryGo:{u:"https://12go.asia/en/travel/cebu/tagbilaran/",l:"查最新價"},
+  ferryBack:{u:"https://12go.asia/es/travel/tagbilaran/cebu/?z=3250544",l:"查最新價"},
+  balicasag:{u:"https://www.klook.com/activity/5616-island-hopping-bohol/",l:"查最新價"},
+  dsd:{u:"https://www.divingpanglao.com/scuba-discovery",l:"查最新價"},
+  freedive:{u:"https://www.freediveacademy.com/home/",l:"官網"},
+  bluefree:{u:"https://bluefreedomapnea.com/?p=9420",l:"查最新價"},
+  mm:{u:"https://madmonkeyhostels.com/panglao",l:"官網"},
+  choco:{u:"https://bohol-philippines.com/chocolate-hills/",l:"門票資訊"},
+  tarsier:{u:"https://bohol-philippines.com/attractions/tarsier-sanctuary-corella/",l:"門票資訊"}
+};
+
+/* stop: [time, cat, title, {place, how, p:[min,max] PHP | usd:[min,max] | txt, est:true, link, key}] */
+const days = [
+ {id:"d1", d:"2/9", wd:"二", title:"抵達宿霧", sum:"入境、換一點錢、到飯店休息",
+  alert:"出發前 72 小時內要填好 eTravel，入境時出示 QR code。",
+  stops:[
+   ["13:40","fly","桃園機場 T1 報到",{place:"Taoyuan International Airport Terminal 1",how:"星宇 JX783 15:40 起飛"}],
+   ["18:35","fly","抵達宿霧麥丹機場",{place:"Mactan-Cebu International Airport",how:"出示 eTravel QR code 入境",txt:"已付",key:1}],
+   ["19:15","money","機場只換 US$20 應急",{how:"機場匯率比市價低約 5–6%",usd:[20,20]}],
+   ["19:30","move","Grab 到 Astrotel",{place:"Astrotel Cebu, 179 Osmeña Blvd, Cebu City",how:"約 30–60 分鐘",p:[300,500]}],
+   ["20:30","stay","入住 Astrotel 宿霧",{place:"Astrotel Cebu",how:"最晚 23:30 辦入住",txt:"已付"}],
+   ["晚餐","eat","Sugbo Sentro 烤肉街（原 Larsian）",{place:"Sugbo Sentro Fuente Osmeña Cebu City",how:"Grab 約 10 分鐘；或在 Colon 街吃小吃",p:[150,300],est:1}]
+  ],
+  notes:["MyBus 到 SM City Cebu 約 ₱50，但要 1 小時，末班約 21:40，下車還要再叫車。","路邊拉客的計程車常開高價，用 Grab 先看到定價。","Astrotel 有房客反映床蟲：先檢查床墊縫，行李放桌上。","Colon 街一帶晚上扒手多，手機錢包收好。"]},
+ {id:"d2", d:"2/10", wd:"三", title:"坐船到邦勞", sum:"OceanJet 到薄荷島，下午騎車逛附近",
+  alert:"船票要印紙本，OceanJet 不收手機畫面。提早 60 分鐘到碼頭。",
+  stops:[
+   ["07:00","move","Astrotel → Pier 1 碼頭",{place:"Cebu Pier 1 OceanJet terminal",how:"Grab 10–15 分鐘",p:[100,200]}],
+   ["07:15","money","碼頭兌換所換 US$200",{place:"Portside Money Changer Cebu Pier 1",how:"當場點清、留收據",usd:[200,200]}],
+   ["07:30","boat","換紙本票、付碼頭費、托運行李",{how:"碼頭費＋行李費",p:[80,100]}],
+   ["08:20","boat","OceanJet 宿霧 → Tagbilaran",{how:"Tourist 艙，約 2 小時，10:20 到",p:[880,920],link:"ferryGo",key:1}],
+   ["10:40","move","Tagbilaran 碼頭 → 瘋猴",{place:"Mad Monkey Panglao",how:"三輪車或 Grab，30–40 分鐘",p:[350,600]}],
+   ["11:30","bike","瘋猴寄行李、租機車到 2/13",{place:"Mad Monkey Panglao",how:"每天的價格",p:[350,500],link:"mm"}],
+   ["午餐","eat","Bohol Bee Farm",{place:"Bohol Bee Farm Dauis",how:"海景有機餐廳",p:[400,700],est:1}],
+   ["15:00","see","Hinagdanan 鐘乳石洞、Dauis 教堂",{place:"Hinagdanan Cave Dauis Bohol",how:"機車 10–15 分鐘；門票現場確認"}],
+   ["17:00","see","Alona Beach 看夕陽",{place:"Alona Beach Panglao",how:"順便去潛店確認後幾天"}],
+   ["晚餐","eat","Trudi's 或 Alona Seaside Grill",{place:"Trudi's Place Alona Beach Panglao",how:"菲式烤肉",p:[200,300]}]
+  ],
+  notes:["小行李也常被要求托運，貴重物品隨身。","船上冷氣很強，外套放隨身包。","碼頭外的三輪車上車前先講好價；Grab 叫不到就用 Maxim。","2/10–2/13 都騎機車，三輪車價格當備案。"]},
+ {id:"d3", d:"2/11", wd:"四", title:"Balicasag 浮潛", sum:"清晨出海看海豚、海龜、珊瑚牆",
+  alert:"Balicasag 沒有 ATM，帶 ₱1,500 以上小鈔付現場加收的費用。",
+  stops:[
+   ["05:30","bike","騎車到 Alona Beach 集合",{place:"Alona Beach Panglao"}],
+   ["06:00","sea","出海賞海豚（看運氣）",{how:"跨身船 banca，含在團費"}],
+   ["07:00","sea","Balicasag 保護區浮潛",{place:"Balicasag Island",how:"海龜、珊瑚花園；帶自己的面鏡呼吸管",p:[1500,2500],link:"balicasag",key:1}],
+   ["—","sea","現場加收：保護區、小划船、上島費",{how:"合計常在每人 ₱600 左右",p:[600,600]}],
+   ["10:30","see","Virgin Island 沙洲",{place:"Virgin Island Panglao Bohol"}],
+   ["12:00","eat","回 Alona 吃午餐",{place:"Alona Beach Panglao",p:[250,500],est:1}],
+   ["下午","stay","回瘋猴休息、泳池",{place:"Mad Monkey Panglao"}]
+  ],
+  notes:["邦勞環境費每人每天 ₱250，訂團時問清楚包不包含。","跟團說不租裝備，有些團會扣租金。","只在海龜旁邊看，不碰不追；用珊瑚友善防曬。"]},
+ {id:"d4", d:"2/12", wd:"五", title:"自潛日", sum:"Napaling 沙丁魚＋教練練平壓",
+  alert:"自潛一定要有人陪潛，一個人時不要獨自練深度。",
+  stops:[
+   ["06:00","sea","Napaling 自潛看沙丁魚群",{place:"Napaling Reef Panglao",how:"門票＋環境稅＋政府導遊，6:30 前入場較便宜",p:[800,800],key:1}],
+   ["08:30","eat","Gavroche 早午餐",{place:"Gavroche Alona Beach Panglao",how:"菲式、法式套餐",p:[135,300],est:1}],
+   ["14:00","sea","自潛教練課：深度、BTV 平壓",{place:"Freedive Academy Panglao",how:"一日體驗課參考價；半天課需詢價",usd:[225,225],link:"freedive",key:1}],
+   ["傍晚","eat","Alona 或 Danao 晚餐",{place:"Alona Beach Panglao",p:[300,600],est:1}]
+  ],
+  notes:["A2 過了：改成跟教練或 buddy fun dive；沒過：教練課專心練平壓。","上課前先把程度、卡在哪一關傳給潛店（範本在「潛水店」頁）。","先自潛、隔天才水肺，順序是對的。"]},
+ {id:"d5", d:"2/13", wd:"六", title:"水肺＋內陸", sum:"上午 DSD，下午眼鏡猴、巧克力山",
+  alert:"這是最後一潛，不要加下午場。感冒鼻塞就改浮潛。",
+  stops:[
+   ["08:30","sea","DSD 水肺體驗潛水",{place:"Scuba Kings Academy Panglao",how:"簡報 → 淺水練習 → 海裡潛 1 支；環境費另付",p:[3500,3750],link:"dsd",key:1}],
+   ["11:45","eat","Giuseppe 披薩",{place:"Giuseppe Pizzeria Panglao",p:[300,500],est:1}],
+   ["12:30","bike","加油、買水和點心，出發往內陸",{how:"油錢",p:[200,200],est:1}],
+   ["13:30","see","眼鏡猴保護區",{place:"Philippine Tarsier Sanctuary Corella Bohol",how:"從邦勞約 45–60 分鐘；只看不碰、不開閃光燈",p:[60,120],link:"tarsier"}],
+   ["15:00","see","巧克力山觀景台",{place:"Chocolate Hills Complex Carmen Bohol",how:"約 214 階；門票＋機車停車",p:[170,170],link:"choco",key:1}],
+   ["15:45","bike","回程經人造森林、Loboc 河",{place:"Bilar Man-Made Forest",how:"約 1.5–2 小時，18:00 前回到"}],
+   ["晚上","stay","還機車、整理行李、約明天的三輪車",{place:"Mad Monkey Panglao"}]
+  ],
+  notes:["全程約騎 4 小時。累了就只去眼鏡猴＋Loboc。","巧克力山約 8:30–17:30 開放，所以先去眼鏡猴。","帶國際駕照＋駕照正本，戴安全帽，盡量別夜騎。"]},
+ {id:"d6", d:"2/14", wd:"日", title:"回台北", sum:"10:00 的船回宿霧，17:00 前到機場",
+  alert:"週日加情人節，船票早訂。船常誤點，最晚不要搭中午以後的班次。",
+  stops:[
+   ["08:15","move","瘋猴 → Tagbilaran 碼頭",{place:"Tagbilaran City Tourist Port",how:"三輪車或 Grab，30–40 分鐘",p:[350,350]}],
+   ["09:00","boat","換紙本票、付碼頭費、托運行李",{p:[80,100]}],
+   ["10:00","boat","OceanJet Tagbilaran → 宿霧",{how:"約 2 小時，12:00 到",p:[880,920],link:"ferryBack",key:1}],
+   ["12:00","eat","SM City Cebu 美食街",{place:"SM City Cebu",p:[200,400],est:1}],
+   ["15:30","move","最晚這時出發去機場",{place:"Mactan-Cebu International Airport",how:"Grab 40–60 分鐘，週日可能塞",p:[400,700]}],
+   ["19:35","fly","JX784 起飛，22:25 到桃園",{txt:"已付",key:1}]
+  ],
+  notes:["前一晚看 OceanJet Facebook 公告，停駛就改更早班次或問 SuperCat。","護照、船票、外套放隨身包。","潛水裝備前一晚用淡水沖過、晒乾。"]}
+];
+
+let R = {php:0.52, usd:32};
+try{const s=JSON.parse(localStorage.getItem("rates")||"null"); if(s&&s.php>0&&s.usd>0) R=s;}catch(e){}
+const fmt = n => Math.round(n).toLocaleString("en-US");
+function priceHTML(o){
+  if(o.txt) return `<span class="pill">${esc(o.txt)}</span>`;
+  let src, twdA, twdB;
+  if(o.p){const [a,b]=o.p; src = "₱"+fmt(a)+(b!==a?"–"+fmt(b):""); twdA=a*R.php; twdB=b*R.php;}
+  else if(o.usd){const [a,b]=o.usd; src = "US$"+fmt(a)+(b!==a?"–"+fmt(b):""); twdA=a*R.usd; twdB=b*R.usd;}
+  else return "";
+  const twd = "NT$"+fmt(twdA)+(Math.round(twdB)!==Math.round(twdA)?"–"+fmt(twdB):"");
+  return `<span class="pill price">${o.est?"約 ":""}${src}<span class="twd">≈ <b>${twd}</b></span></span>`;
+}
+function stopHTML([t,cat,title,o]){
+  const acts = [
+    priceHTML(o),
+    o.place?`<a class="pill" href="${maps(o.place)}" target="_blank" rel="noopener">${svg("pin")}地圖</a>`:"",
+    o.link?`<a class="pill" href="${LINK[o.link].u}" target="_blank" rel="noopener">${svg("ext")}${LINK[o.link].l}</a>`:""
+  ].join("");
+  return `<div class="stop${o.key?" key":""}" style="--c:var(${CAT[cat].c})">${ico(cat)}
+    <div class="sbody"><div class="srow"><span class="time">${esc(t)}</span><span class="stitle">${esc(title)}</span></div>
+    ${o.how?`<div class="how">${esc(o.how)}</div>`:""}
+    ${acts.trim()?`<div class="actions">${acts}</div>`:""}</div></div>`;
+}
+function dayPanel(d){
+  return `<div class="phead"><span class="date">${d.d}（${d.wd}）</span><h2>${d.title}</h2><p>${d.sum}</p></div>
+  <div class="alert">${svg("warn")}<span>${esc(d.alert)}</span></div>
+  <div class="box stops">${d.stops.map(stopHTML).join("")}</div>
+  <details class="box more"><summary>其他注意事項（${d.notes.length}）</summary><ul>${d.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></details>`;
+}
+
+const budget = [
+ ["move","交通","2 趟快船、機場與碼頭來回、機車 4 天含油",5700,5700],
+ ["sea","活動","跳島團、Napaling、自潛教練、DSD、門票、環境費",11300,13300],
+ ["eat","餐飲","每天約 ₱700–900",4000,4000],
+ ["money","雜支","按摩、小費、ATM 手續費、飲料",2000,2000]
+];
+function overview(){
+  const tA=budget.reduce((s,b)=>s+b[3],0), tB=budget.reduce((s,b)=>s+b[4],0);
+  const row=(cat,name,desc,a,b,cls="")=>`<div class="brow ${cls}">${ico(cat)}<div class="what"><b>${name}</b>${desc}</div>
+    <div class="amt"><b>NT$${fmt(a*R.php)}${b!==a?"–"+fmt(b*R.php):""}</b><span class="muted">₱${fmt(a)}${b!==a?"–"+fmt(b):""}</span></div></div>`;
+  return `<div class="phead"><span class="date">OVERVIEW</span><h2>六天一覽</h2><p>宿霧住 1 晚，邦勞住 4 晚；浮潛、自潛、水肺各一天。</p></div>
+  <div class="daygrid">${days.map(d=>{const cats=[...new Set(d.stops.map(s=>s[1]).filter(c=>["boat","sea","see","fly","bike"].includes(c)))].slice(0,4);
+    return `<button class="daycard" type="button" data-go="${d.id}"><span class="date">${d.d}（${d.wd}）</span><b>${d.title}</b><span class="sum">${d.sum}</span>
+    <span class="icons">${cats.map(c=>ico(c,"")).join("")}</span></button>`}).join("")}</div>
+  <div class="alert">${svg("warn")}<span><b>最容易出事的三件事：</b>eTravel 要在出發前 72 小時內填；居留證 2/14 還要在效期內；2/14 船班誤點或停駛。</span></div>
+  <div class="box pad"><h3>最後一潛到起飛</h3>
+    <span class="muted" style="font-size:13px">水肺潛水後，多次潛水建議等 18 小時再搭機。2/13 11:30 潛完，到 2/14 19:35 起飛約 32 小時。</span>
+    <div class="bar" role="img" aria-label="約 32 小時，超過建議的 18 小時"><i></i></div>
+    <div class="barlab"><span>0 h</span><span>18 h 建議</span><span>32 h 實際</span></div></div>
+  <div><h3 style="margin-bottom:8px">當地花費預估</h3>
+  <div class="box budget">${budget.map(b=>row(...b)).join("")}${row("money","合計","預算上限 NT$16,000（另計保險約 NT$500–1,000、網路約 NT$300–500）",tA,tB,"total")}</div></div>`;
+}
+
+const shops = [
+ {cat:"sea",name:"Scuba Kings Academy",tag:"2/13 DSD・跟瘋猴同區",place:"Scuba Kings Academy Panglao",p:[3500,3500],link:"dsd",
+  note:"離住處最近；可能要填醫療問卷。",contacts:[["WhatsApp","+63 945 618 7983"],["Instagram","skapanglao"]]},
+ {cat:"sea",name:"Freedive Academy Panglao",tag:"2/12 自潛・首選",place:"Freedive Academy Panglao",usd:[225,225],link:"freedive",
+  note:"一日體驗約 US$225、初階課約 US$417。初階課幾乎天天開，標示有中文教練；評價樣本少，先用文字確認退款條件。",contacts:[["WhatsApp","+1 555 706 6712"],["電話","+63 995 883 1534"]]},
+ {cat:"sea",name:"Blue Freedom Apnea",tag:"2/12 自潛・備選",place:"Relax Divers Resort Panglao",p:[1900,1900],link:"bluefree",
+  note:"Napaling fun dive 含 GoPro，2 人成行，一個人要問能不能併團。",contacts:[["Email","bluefreedomapnea@gmail.com"],["Facebook","facebook.com/bluefreedomapnea"],["電話","+63 960 885 5144"]]}
+];
+const tplFree = `Hi! I'm a solo traveler staying at Mad Monkey Panglao (Danao) from Feb 10–14, 2027.
+I'd like a freediving session with an instructor on Feb 12.
+I've done the AIDA 2 course but haven't passed yet – equalization at depth is my main issue (I'm practicing BTV/VTO hands-free).
+Could you tell me:
+1) price for a half-day / full-day coaching session (incl. gear, fees, pickup?)
+2) whether I could complete my AIDA 2 with you, and the cost
+3) deposit and cancellation policy
+Thanks!`;
+const tplDsd = `Hi! I'd like to book a Discover Scuba Diving session for 1 person on the morning of Feb 13, 2027.
+I'm staying at Mad Monkey Panglao. I fly out on Feb 14 at 19:35 – is a morning dive OK for that?
+Please let me know the price, what's included, and how to pay the deposit. Thank you!`;
+const copy = (t,l="複製") => `<button class="copy" type="button" data-copy="${esc(t)}">${l}</button>`;
+function card(s){
+  return `<div class="card"><div class="hd">${ico(s.cat)}<div><h3>${esc(s.name)}</h3><div class="tag">${esc(s.tag)}</div></div></div>
+    <div class="actions">${priceHTML(s)}${s.place?`<a class="pill" href="${maps(s.place)}" target="_blank" rel="noopener">${svg("pin")}地圖</a>`:""}${s.link?`<a class="pill" href="${LINK[s.link].u}" target="_blank" rel="noopener">${svg("ext")}${LINK[s.link].l}</a>`:""}</div>
+    ${s.note?`<p>${esc(s.note)}</p>`:""}
+    ${(s.contacts||[]).map(([k,v])=>`<div class="contact"><span><span class="muted">${k}</span> ${esc(v)}</span>${copy(v)}</div>`).join("")}</div>`;
+}
+function shopsPanel(){
+  return `<div class="phead"><span class="date">DIVE SHOPS</span><h2>潛水店</h2><p>小琉球 A2 考完就傳訊息問價，12 月底前付訂金。</p></div>
+  <div class="cards">${shops.map(card).join("")}</div>
+  <div class="alert" style="--c-warn:var(--c-sea)">${svg("list")}<span>詢問時問清楚：含不含裝備、環境費、接送到 Mad Monkey；訂金與退款規定；能不能刷卡。</span></div>
+  <details class="box more"><summary>訊息範本：自潛</summary><div style="display:flex;flex-direction:column;gap:8px;padding-bottom:12px">${copy(tplFree,"複製全文")}<pre>${esc(tplFree)}</pre></div></details>
+  <details class="box more"><summary>訊息範本：DSD</summary><div style="display:flex;flex-direction:column;gap:8px;padding-bottom:12px">${copy(tplDsd,"複製全文")}<pre>${esc(tplDsd)}</pre></div></details>`;
+}
+
+const foods = [
+ {cat:"eat",name:"Sugbo Sentro（原 Larsian）",tag:"宿霧・2/9 晚餐",place:"Sugbo Sentro Fuente Osmeña Cebu City",p:[150,300],est:1,note:"烤肉串、puso 飯包。"},
+ {cat:"eat",name:"Colon 街小吃",tag:"宿霧・Astrotel 旁",place:"Colon Street Cebu City",p:[10,50],note:"炸物、天婦羅，每樣的價格。"},
+ {cat:"eat",name:"Bohol Bee Farm",tag:"Dauis・2/10 午餐",place:"Bohol Bee Farm Dauis",p:[400,700],est:1,note:"有機料理、海景露台，離瘋猴近。"},
+ {cat:"eat",name:"Gavroche",tag:"Alona・早餐",place:"Gavroche Alona Beach Panglao",p:[135,300],est:1,note:"菲式、法式早餐套餐，出海或上課前吃。"},
+ {cat:"eat",name:"Trudi's",tag:"Alona・晚餐",place:"Trudi's Place Alona Beach Panglao",p:[200,350],est:1,note:"菲式家常菜、海景、便宜啤酒。"},
+ {cat:"eat",name:"Alona Seaside Grill",tag:"Alona・晚餐",place:"Alona Seaside Grill Panglao",p:[200,300],note:"菲式烤肉，附近 Ging Gings、Pyramid 也是同價位。"},
+ {cat:"eat",name:"Giuseppe",tag:"Alona・2/13 午餐",place:"Giuseppe Pizzeria Panglao",p:[300,500],est:1,note:"義式披薩、義大利麵，想換口味時去。"},
+ {cat:"eat",name:"SM City Cebu 美食街",tag:"宿霧・2/14 午餐",place:"SM City Cebu",p:[200,400],est:1,note:"離碼頭近，連鎖餐廳多。"}
+];
+function foodPanel(){
+  return `<div class="phead"><span class="date">FOOD</span><h2>餐廳</h2><p>價格是每人一餐的大概範圍；點「地圖」可以在 Google Maps 看菜單照片和最新評價。</p></div>
+  <div class="cards">${foods.map(card).join("")}</div>
+  <div class="alert" style="--c-warn:var(--c-eat)">${svg("eat")}<span>潛水當天早餐吃清淡、不要太飽，前一晚不要喝酒。巧克力山選擇少，出發前先買好水和點心。</span></div>`;
+}
+
+const checklist = [
+ ["list","現在～1 月底",[
+  "護照效期超過 6 個月","台灣居留證 2/14 仍在效期內",
+  "旅平險：涵蓋水肺、自潛、騎機車與海外急難救助",
+  "小琉球考完後傳訊息給潛水店，12 月底前付訂金",
+  "OceanJet 來回船票：約 1/11 開放就訂，最遲 2/3",
+  "O Roaming 菲律賓方案，出發前一天先裝 eSIM",
+  "手機裝好 Grab、Maxim，綁好信用卡",
+  "銀行換 US$220 新版、無折痕的美金 100 元鈔"]],
+ ["fly","出發前 72 小時（2/7–2/8）",[
+  "etravel.gov.ph 填 eTravel（免費，其他網站都是詐騙），截圖 QR code",
+  "船票印紙本，名字要和護照一致",
+  "機票、住宿存離線截圖"]],
+ ["bag","行李",[
+  "面鏡、呼吸管（已有）、長袖水母衣、珊瑚友善防曬、防水手機袋",
+  "泳衣 2 套、短袖短褲 4–5 套、薄外套、睡衣",
+  "拖鞋、可騎車的包頭鞋、帽子、太陽眼鏡",
+  "速乾毛巾、置物櫃鎖頭、耳塞、眼罩",
+  "止瀉藥、腸胃藥、止痛藥、過敏藥、OK 繃、優碘、防蚊液、暈船藥幾顆",
+  "行動電源、充電線（插座同台灣）",
+  "護照、居留證、國際駕照＋駕照正本、兩張信用卡分開放"]],
+ ["money","現金怎麼帶",[
+  "機場換 US$20，碼頭兌換所換 US$200",
+  "船票、DSD、跳島團線上刷卡；現金留給車資、門票、吃飯、小費",
+  "隨身只放當天的錢，其餘鎖在置物櫃"]]
+];
+const GI = {list:"list",fly:"fly",bag:"bag",money:"money"};
+function prepPanel(){
+  let n=0;
+  return `<div class="phead"><span class="date">CHECKLIST</span><h2>出發前準備</h2><p>打勾只記在這支手機的瀏覽器裡。</p></div>
+  ${checklist.map(([ic,g,items])=>`<div class="group"><div class="glabel"><span class="ico" style="--c:var(--accent)">${svg(GI[ic])}</span>${g}<span class="cnt" data-cnt></span></div>
+    <div class="box check">${items.map(t=>{const id="c"+(n++);return `<label for="${id}"><input type="checkbox" id="${id}" data-k="${id}"><span>${esc(t)}</span></label>`}).join("")}</div></div>`).join("")}`;
+}
+
+const tabs = [{id:"overview",t:"總覽",s:"6 天"}, ...days.map(d=>({id:d.id,t:d.d,s:d.wd})), {id:"shops",t:"潛水店",s:"3 家"}, {id:"food",t:"餐廳",s:"8 家"}, {id:"prep",t:"準備",s:"清單"}];
+const render = {overview, shops:shopsPanel, food:foodPanel, prep:prepPanel};
+days.forEach(d=>render[d.id]=()=>dayPanel(d));
+
+document.getElementById("legend").innerHTML = [["fly","航班"],["move","交通"],["sea","潛水／海"],["see","景點"],["eat","吃飯"],["stay","住宿"]]
+  .map(([c,n])=>`<span><i class="dot" style="--c:var(${CAT[c].c})"></i>${n}</span>`).join("");
+const sources=[["OceanJet 班次","https://bohol-philippines.com/transport/operators/oceanjet-ferry/"],["OceanJet 票價","https://pamasahe.com/posts/oceanjet-announces-lower-fares-following-fuel-surcharge-reduction-effective-july-10"],["eTravel 指南","https://suroy.ph/philippines-etravel-2026-guide/"],["宿霧機場交通","https://airconnect.live/en/airports/cebu-airport-taxi-cost"],["Balicasag 費用","https://www.bohol-philippines.com/tour-circuits/bohol-balicasag-island-hopping/"],["Napaling 自潛費用","https://www.trvlogue.com/en/bohol-napaling-freediving-tour"],["邦勞餐廳","https://12go.com/en/philippines/panglao/food"]];
+document.getElementById("sources").innerHTML = sources.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
+
+const tabsEl=document.getElementById("tabs"), panels=document.getElementById("panels");
+tabsEl.innerHTML = tabs.map(t=>`<button class="tab" role="tab" type="button" id="tab-${t.id}" data-id="${t.id}" aria-selected="false">${t.t}<small>${t.s}</small></button>`).join("");
+const st=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let current="overview";
+function updateCounts(){panels.querySelectorAll(".group").forEach(g=>{const all=g.querySelectorAll("input"),on=g.querySelectorAll("input:checked");const c=g.querySelector("[data-cnt]");if(c)c.textContent=on.length+"/"+all.length})}
+function show(id,scroll){
+  if(!render[id]) id="overview"; current=id;
+  tabsEl.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.id===id)));
+  panels.innerHTML=`<section class="panel" role="tabpanel" aria-labelledby="tab-${id}">${render[id]()}</section>`;
+  panels.querySelectorAll("input[data-k]").forEach(cb=>{cb.checked=st("chk-"+cb.dataset.k)==="1";cb.addEventListener("change",()=>{st("chk-"+cb.dataset.k,cb.checked?"1":"0");updateCounts()})});
+  updateCounts();
+  const b=document.getElementById("tab-"+id); b&&b.scrollIntoView({block:"nearest",inline:"center"});
+  st("tab",id); if(location.hash.slice(1)!==id) history.replaceState(null,"","#"+id);
+  if(scroll) tabsEl.scrollIntoView({block:"start"});
+}
+tabsEl.addEventListener("click",e=>{const b=e.target.closest(".tab"); if(b) show(b.dataset.id)});
+panels.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){show(g.dataset.go,true);return}
+  const c=e.target.closest("button.copy"); if(!c) return;
+  const old=c.textContent, done=ok=>{c.textContent=ok?"已複製":"請長按選取";setTimeout(()=>c.textContent=old,1500)};
+  try{navigator.clipboard.writeText(c.dataset.copy).then(()=>done(true),()=>done(false))}catch(err){done(false)}
+});
+const rp=document.getElementById("rate-php"), ru=document.getElementById("rate-usd");
+rp.value=R.php; ru.value=R.usd;
+function onRate(){const a=parseFloat(rp.value), b=parseFloat(ru.value); if(a>0&&b>0){R={php:a,usd:b}; st("rates",JSON.stringify(R)); show(current)}}
+rp.addEventListener("change",onRate); ru.addEventListener("change",onRate);
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1)||st("tab")||"overview");
+</script>
+
+</body></html>

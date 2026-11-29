@@ -1,0 +1,1477 @@
+{
+  "format": "travel-log/v1",
+  "exportedAt": "2026-11-29T00:00:00.000Z",
+  "trips": [
+    {
+      "id": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "宿霧＋邦勞潛水行程",
+      "region": "菲律賓・宿霧、薄荷島",
+      "startDate": "2027-02-09",
+      "endDate": "2027-02-14",
+      "currency": "PHP",
+      "rates": {
+        "PHP": 0.52,
+        "USD": 32
+      },
+      "budget": [
+        {
+          "category": "交通",
+          "desc": "2 趟快船、機場與碼頭來回、機車 4 天含油",
+          "min": 5700,
+          "max": 5700,
+          "currency": "PHP"
+        },
+        {
+          "category": "活動",
+          "desc": "跳島團、Napaling、自潛教練、DSD、門票、環境費",
+          "min": 11300,
+          "max": 13300,
+          "currency": "PHP"
+        },
+        {
+          "category": "餐飲",
+          "desc": "每天約 ₱700–900",
+          "min": 4000,
+          "max": 4000,
+          "currency": "PHP"
+        },
+        {
+          "category": "雜支",
+          "desc": "按摩、小費、ATM 手續費、飲料",
+          "min": 2000,
+          "max": 2000,
+          "currency": "PHP"
+        }
+      ],
+      "notes": [
+        "宿霧住 1 晚，邦勞住 4 晚；浮潛、自潛、水肺各一天。",
+        "最容易出事的三件事：eTravel 要在出發前 72 小時內填；居留證 2/14 還要在效期內；2/14 船班誤點或停駛。",
+        "水肺潛水後，多次潛水建議等 18 小時再搭機。2/13 11:30 潛完，到 2/14 19:35 起飛約 32 小時。",
+        "預算上限 NT$16,000（另計保險約 NT$500–1,000、網路約 NT$300–500）",
+        "小琉球 A2 考完就傳訊息問潛水店價格，12 月底前付訂金。",
+        "詢問潛水店時問清楚：含不含裝備、環境費、接送到 Mad Monkey；訂金與退款規定；能不能刷卡。",
+        "潛水當天早餐吃清淡、不要太飽，前一晚不要喝酒。巧克力山選擇少，出發前先買好水和點心。",
+        "價格為 2026 年查到的公告與店家報價，不是即時價格。",
+        "資料來源－OceanJet 班次：https://bohol-philippines.com/transport/operators/oceanjet-ferry/",
+        "資料來源－OceanJet 票價：https://pamasahe.com/posts/oceanjet-announces-lower-fares-following-fuel-surcharge-reduction-effective-july-10",
+        "資料來源－eTravel 指南：https://suroy.ph/philippines-etravel-2026-guide/",
+        "資料來源－宿霧機場交通：https://airconnect.live/en/airports/cebu-airport-taxi-cost",
+        "資料來源－Balicasag 費用：https://www.bohol-philippines.com/tour-circuits/bohol-balicasag-island-hopping/",
+        "資料來源－Napaling 自潛費用：https://www.trvlogue.com/en/bohol-napaling-freediving-tour",
+        "資料來源－邦勞餐廳：https://12go.com/en/philippines/panglao/food"
+      ],
+      "cover": null
+    }
+  ],
+  "dayPlans": [
+    {
+      "id": "cebu-d1",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "title": "抵達宿霧",
+      "summary": "入境、換一點錢、到飯店休息",
+      "alert": "出發前 72 小時內要填好 eTravel，入境時出示 QR code。",
+      "notes": [
+        "MyBus 到 SM City Cebu 約 ₱50，但要 1 小時，末班約 21:40，下車還要再叫車。",
+        "路邊拉客的計程車常開高價，用 Grab 先看到定價。",
+        "Astrotel 有房客反映床蟲：先檢查床墊縫，行李放桌上。",
+        "Colon 街一帶晚上扒手多，手機錢包收好。"
+      ]
+    },
+    {
+      "id": "cebu-d2",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "title": "坐船到邦勞",
+      "summary": "OceanJet 到薄荷島，下午騎車逛附近",
+      "alert": "船票要印紙本，OceanJet 不收手機畫面。提早 60 分鐘到碼頭。",
+      "notes": [
+        "小行李也常被要求托運，貴重物品隨身。",
+        "船上冷氣很強，外套放隨身包。",
+        "碼頭外的三輪車上車前先講好價；Grab 叫不到就用 Maxim。",
+        "2/10–2/13 都騎機車，三輪車價格當備案。"
+      ]
+    },
+    {
+      "id": "cebu-d3",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "title": "Balicasag 浮潛",
+      "summary": "清晨出海看海豚、海龜、珊瑚牆",
+      "alert": "Balicasag 沒有 ATM，帶 ₱1,500 以上小鈔付現場加收的費用。",
+      "notes": [
+        "邦勞環境費每人每天 ₱250，訂團時問清楚包不包含。",
+        "跟團說不租裝備，有些團會扣租金。",
+        "只在海龜旁邊看，不碰不追；用珊瑚友善防曬。"
+      ]
+    },
+    {
+      "id": "cebu-d4",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-12",
+      "title": "自潛日",
+      "summary": "Napaling 沙丁魚＋教練練平壓",
+      "alert": "自潛一定要有人陪潛，一個人時不要獨自練深度。",
+      "notes": [
+        "A2 過了：改成跟教練或 buddy fun dive；沒過：教練課專心練平壓。",
+        "上課前先把程度、卡在哪一關傳給潛店（範本在「潛水店」頁）。",
+        "先自潛、隔天才水肺，順序是對的。"
+      ]
+    },
+    {
+      "id": "cebu-d5",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "title": "水肺＋內陸",
+      "summary": "上午 DSD，下午眼鏡猴、巧克力山",
+      "alert": "這是最後一潛，不要加下午場。感冒鼻塞就改浮潛。",
+      "notes": [
+        "全程約騎 4 小時。累了就只去眼鏡猴＋Loboc。",
+        "巧克力山約 8:30–17:30 開放，所以先去眼鏡猴。",
+        "帶國際駕照＋駕照正本，戴安全帽，盡量別夜騎。"
+      ]
+    },
+    {
+      "id": "cebu-d6",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "title": "回台北",
+      "summary": "10:00 的船回宿霧，17:00 前到機場",
+      "alert": "週日加情人節，船票早訂。船常誤點，最晚不要搭中午以後的班次。",
+      "notes": [
+        "前一晚看 OceanJet Facebook 公告，停駛就改更早班次或問 SuperCat。",
+        "護照、船票、外套放隨身包。",
+        "潛水裝備前一晚用淡水沖過、晒乾。"
+      ]
+    }
+  ],
+  "itineraryItems": [
+    {
+      "id": "cebu-d1-01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "order": 1,
+      "time": "13:40",
+      "category": "航班",
+      "title": "桃園機場 T1 報到",
+      "desc": "星宇 JX783 15:40 起飛",
+      "mapQuery": "Taoyuan International Airport Terminal 1",
+      "placeId": "cebu-p-taoyuan-t1",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d1-02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "order": 2,
+      "time": "18:35",
+      "category": "航班",
+      "title": "抵達宿霧麥丹機場",
+      "desc": "出示 eTravel QR code 入境",
+      "mapQuery": "Mactan-Cebu International Airport",
+      "placeId": "cebu-p-mactan-airport",
+      "links": [],
+      "key": true,
+      "note": "已付"
+    },
+    {
+      "id": "cebu-d1-03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "order": 3,
+      "time": "19:15",
+      "category": "換錢",
+      "title": "機場只換 US$20 應急",
+      "desc": "機場匯率比市價低約 5–6%",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：US$20"
+    },
+    {
+      "id": "cebu-d1-04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "order": 4,
+      "time": "19:30",
+      "category": "交通",
+      "title": "Grab 到 Astrotel",
+      "desc": "約 30–60 分鐘",
+      "mapQuery": "Astrotel Cebu, 179 Osmeña Blvd, Cebu City",
+      "placeId": "cebu-p-astrotel",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱300–500"
+    },
+    {
+      "id": "cebu-d1-05",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "order": 5,
+      "time": "20:30",
+      "category": "住宿",
+      "title": "入住 Astrotel 宿霧",
+      "desc": "最晚 23:30 辦入住",
+      "mapQuery": "Astrotel Cebu",
+      "placeId": "cebu-p-astrotel",
+      "links": [],
+      "key": false,
+      "note": "已付"
+    },
+    {
+      "id": "cebu-d1-06",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-09",
+      "order": 6,
+      "time": "晚餐",
+      "category": "吃飯",
+      "title": "Sugbo Sentro 烤肉街（原 Larsian）",
+      "desc": "Grab 約 10 分鐘；或在 Colon 街吃小吃",
+      "mapQuery": "Sugbo Sentro Fuente Osmeña Cebu City",
+      "placeId": "cebu-p-sugbo-sentro-larsian",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱150–300"
+    },
+    {
+      "id": "cebu-d2-01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 1,
+      "time": "07:00",
+      "category": "交通",
+      "title": "Astrotel → Pier 1 碼頭",
+      "desc": "Grab 10–15 分鐘",
+      "mapQuery": "Cebu Pier 1 OceanJet terminal",
+      "placeId": "cebu-p-cebu-pier1",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱100–200"
+    },
+    {
+      "id": "cebu-d2-02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 2,
+      "time": "07:15",
+      "category": "換錢",
+      "title": "碼頭兌換所換 US$200",
+      "desc": "當場點清、留收據",
+      "mapQuery": "Portside Money Changer Cebu Pier 1",
+      "placeId": "cebu-p-money-changer",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：US$200"
+    },
+    {
+      "id": "cebu-d2-03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 3,
+      "time": "07:30",
+      "category": "船",
+      "title": "換紙本票、付碼頭費、托運行李",
+      "desc": "碼頭費＋行李費",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱80–100"
+    },
+    {
+      "id": "cebu-d2-04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 4,
+      "time": "08:20",
+      "category": "船",
+      "title": "OceanJet 宿霧 → Tagbilaran",
+      "desc": "Tourist 艙，約 2 小時，10:20 到",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://12go.asia/en/travel/cebu/tagbilaran/"
+        }
+      ],
+      "key": true,
+      "note": "2026 年報價：₱880–920"
+    },
+    {
+      "id": "cebu-d2-05",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 5,
+      "time": "10:40",
+      "category": "交通",
+      "title": "Tagbilaran 碼頭 → 瘋猴",
+      "desc": "三輪車或 Grab，30–40 分鐘",
+      "mapQuery": "Mad Monkey Panglao",
+      "placeId": "cebu-p-mad-monkey",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱350–600"
+    },
+    {
+      "id": "cebu-d2-06",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 6,
+      "time": "11:30",
+      "category": "機車",
+      "title": "瘋猴寄行李、租機車到 2/13",
+      "desc": "每天的價格",
+      "mapQuery": "Mad Monkey Panglao",
+      "placeId": "cebu-p-mad-monkey",
+      "links": [
+        {
+          "label": "官網",
+          "url": "https://madmonkeyhostels.com/panglao"
+        }
+      ],
+      "key": false,
+      "note": "2026 年報價：₱350–500"
+    },
+    {
+      "id": "cebu-d2-07",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 7,
+      "time": "午餐",
+      "category": "吃飯",
+      "title": "Bohol Bee Farm",
+      "desc": "海景有機餐廳",
+      "mapQuery": "Bohol Bee Farm Dauis",
+      "placeId": "cebu-p-bohol-bee-farm",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱400–700"
+    },
+    {
+      "id": "cebu-d2-08",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 8,
+      "time": "15:00",
+      "category": "景點",
+      "title": "Hinagdanan 鐘乳石洞、Dauis 教堂",
+      "desc": "機車 10–15 分鐘；門票現場確認",
+      "mapQuery": "Hinagdanan Cave Dauis Bohol",
+      "placeId": "cebu-p-hinagdanan",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d2-09",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 9,
+      "time": "17:00",
+      "category": "景點",
+      "title": "Alona Beach 看夕陽",
+      "desc": "順便去潛店確認後幾天",
+      "mapQuery": "Alona Beach Panglao",
+      "placeId": "cebu-p-alona-beach",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d2-10",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-10",
+      "order": 10,
+      "time": "晚餐",
+      "category": "吃飯",
+      "title": "Trudi's 或 Alona Seaside Grill",
+      "desc": "菲式烤肉",
+      "mapQuery": "Trudi's Place Alona Beach Panglao",
+      "placeId": "cebu-p-trudis",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱200–300"
+    },
+    {
+      "id": "cebu-d3-01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 1,
+      "time": "05:30",
+      "category": "機車",
+      "title": "騎車到 Alona Beach 集合",
+      "desc": null,
+      "mapQuery": "Alona Beach Panglao",
+      "placeId": "cebu-p-alona-beach",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d3-02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 2,
+      "time": "06:00",
+      "category": "潛水",
+      "title": "出海賞海豚（看運氣）",
+      "desc": "跨身船 banca，含在團費",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d3-03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 3,
+      "time": "07:00",
+      "category": "潛水",
+      "title": "Balicasag 保護區浮潛",
+      "desc": "海龜、珊瑚花園；帶自己的面鏡呼吸管",
+      "mapQuery": "Balicasag Island",
+      "placeId": "cebu-p-balicasag",
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://www.klook.com/activity/5616-island-hopping-bohol/"
+        }
+      ],
+      "key": true,
+      "note": "2026 年報價：₱1,500–2,500"
+    },
+    {
+      "id": "cebu-d3-04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 4,
+      "time": "—",
+      "category": "潛水",
+      "title": "現場加收：保護區、小划船、上島費",
+      "desc": "合計常在每人 ₱600 左右",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱600"
+    },
+    {
+      "id": "cebu-d3-05",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 5,
+      "time": "10:30",
+      "category": "景點",
+      "title": "Virgin Island 沙洲",
+      "desc": null,
+      "mapQuery": "Virgin Island Panglao Bohol",
+      "placeId": "cebu-p-virgin-island",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d3-06",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 6,
+      "time": "12:00",
+      "category": "吃飯",
+      "title": "回 Alona 吃午餐",
+      "desc": null,
+      "mapQuery": "Alona Beach Panglao",
+      "placeId": "cebu-p-alona-beach",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱250–500"
+    },
+    {
+      "id": "cebu-d3-07",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-11",
+      "order": 7,
+      "time": "下午",
+      "category": "住宿",
+      "title": "回瘋猴休息、泳池",
+      "desc": null,
+      "mapQuery": "Mad Monkey Panglao",
+      "placeId": "cebu-p-mad-monkey",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d4-01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-12",
+      "order": 1,
+      "time": "06:00",
+      "category": "潛水",
+      "title": "Napaling 自潛看沙丁魚群",
+      "desc": "門票＋環境稅＋政府導遊，6:30 前入場較便宜",
+      "mapQuery": "Napaling Reef Panglao",
+      "placeId": "cebu-p-napaling",
+      "links": [],
+      "key": true,
+      "note": "2026 年報價：₱800"
+    },
+    {
+      "id": "cebu-d4-02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-12",
+      "order": 2,
+      "time": "08:30",
+      "category": "吃飯",
+      "title": "Gavroche 早午餐",
+      "desc": "菲式、法式套餐",
+      "mapQuery": "Gavroche Alona Beach Panglao",
+      "placeId": "cebu-p-gavroche",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱135–300"
+    },
+    {
+      "id": "cebu-d4-03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-12",
+      "order": 3,
+      "time": "14:00",
+      "category": "潛水",
+      "title": "自潛教練課：深度、BTV 平壓",
+      "desc": "一日體驗課參考價；半天課需詢價",
+      "mapQuery": "Freedive Academy Panglao",
+      "placeId": "cebu-p-freedive-academy-panglao",
+      "links": [
+        {
+          "label": "官網",
+          "url": "https://www.freediveacademy.com/home/"
+        }
+      ],
+      "key": true,
+      "note": "2026 年報價：US$225"
+    },
+    {
+      "id": "cebu-d4-04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-12",
+      "order": 4,
+      "time": "傍晚",
+      "category": "吃飯",
+      "title": "Alona 或 Danao 晚餐",
+      "desc": null,
+      "mapQuery": "Alona Beach Panglao",
+      "placeId": "cebu-p-alona-beach",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱300–600"
+    },
+    {
+      "id": "cebu-d5-01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 1,
+      "time": "08:30",
+      "category": "潛水",
+      "title": "DSD 水肺體驗潛水",
+      "desc": "簡報 → 淺水練習 → 海裡潛 1 支；環境費另付",
+      "mapQuery": "Scuba Kings Academy Panglao",
+      "placeId": "cebu-p-scuba-kings-academy",
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://www.divingpanglao.com/scuba-discovery"
+        }
+      ],
+      "key": true,
+      "note": "2026 年報價：₱3,500–3,750"
+    },
+    {
+      "id": "cebu-d5-02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 2,
+      "time": "11:45",
+      "category": "吃飯",
+      "title": "Giuseppe 披薩",
+      "desc": null,
+      "mapQuery": "Giuseppe Pizzeria Panglao",
+      "placeId": "cebu-p-giuseppe",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱300–500"
+    },
+    {
+      "id": "cebu-d5-03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 3,
+      "time": "12:30",
+      "category": "機車",
+      "title": "加油、買水和點心，出發往內陸",
+      "desc": "油錢",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱200"
+    },
+    {
+      "id": "cebu-d5-04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 4,
+      "time": "13:30",
+      "category": "景點",
+      "title": "眼鏡猴保護區",
+      "desc": "從邦勞約 45–60 分鐘；只看不碰、不開閃光燈",
+      "mapQuery": "Philippine Tarsier Sanctuary Corella Bohol",
+      "placeId": "cebu-p-tarsier",
+      "links": [
+        {
+          "label": "門票資訊",
+          "url": "https://bohol-philippines.com/attractions/tarsier-sanctuary-corella/"
+        }
+      ],
+      "key": false,
+      "note": "2026 年報價：₱60–120"
+    },
+    {
+      "id": "cebu-d5-05",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 5,
+      "time": "15:00",
+      "category": "景點",
+      "title": "巧克力山觀景台",
+      "desc": "約 214 階；門票＋機車停車",
+      "mapQuery": "Chocolate Hills Complex Carmen Bohol",
+      "placeId": "cebu-p-chocolate-hills",
+      "links": [
+        {
+          "label": "門票資訊",
+          "url": "https://bohol-philippines.com/chocolate-hills/"
+        }
+      ],
+      "key": true,
+      "note": "2026 年報價：₱170"
+    },
+    {
+      "id": "cebu-d5-06",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 6,
+      "time": "15:45",
+      "category": "機車",
+      "title": "回程經人造森林、Loboc 河",
+      "desc": "約 1.5–2 小時，18:00 前回到",
+      "mapQuery": "Bilar Man-Made Forest",
+      "placeId": "cebu-p-bilar-forest",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d5-07",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-13",
+      "order": 7,
+      "time": "晚上",
+      "category": "住宿",
+      "title": "還機車、整理行李、約明天的三輪車",
+      "desc": null,
+      "mapQuery": "Mad Monkey Panglao",
+      "placeId": "cebu-p-mad-monkey",
+      "links": [],
+      "key": false,
+      "note": null
+    },
+    {
+      "id": "cebu-d6-01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "order": 1,
+      "time": "08:15",
+      "category": "交通",
+      "title": "瘋猴 → Tagbilaran 碼頭",
+      "desc": "三輪車或 Grab，30–40 分鐘",
+      "mapQuery": "Tagbilaran City Tourist Port",
+      "placeId": "cebu-p-tagbilaran-port",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱350"
+    },
+    {
+      "id": "cebu-d6-02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "order": 2,
+      "time": "09:00",
+      "category": "船",
+      "title": "換紙本票、付碼頭費、托運行李",
+      "desc": null,
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱80–100"
+    },
+    {
+      "id": "cebu-d6-03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "order": 3,
+      "time": "10:00",
+      "category": "船",
+      "title": "OceanJet Tagbilaran → 宿霧",
+      "desc": "約 2 小時，12:00 到",
+      "mapQuery": null,
+      "placeId": null,
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://12go.asia/es/travel/tagbilaran/cebu/?z=3250544"
+        }
+      ],
+      "key": true,
+      "note": "2026 年報價：₱880–920"
+    },
+    {
+      "id": "cebu-d6-04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "order": 4,
+      "time": "12:00",
+      "category": "吃飯",
+      "title": "SM City Cebu 美食街",
+      "desc": null,
+      "mapQuery": "SM City Cebu",
+      "placeId": "cebu-p-sm-city-cebu",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：約 ₱200–400"
+    },
+    {
+      "id": "cebu-d6-05",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "order": 5,
+      "time": "15:30",
+      "category": "交通",
+      "title": "最晚這時出發去機場",
+      "desc": "Grab 40–60 分鐘，週日可能塞",
+      "mapQuery": "Mactan-Cebu International Airport",
+      "placeId": "cebu-p-mactan-airport",
+      "links": [],
+      "key": false,
+      "note": "2026 年報價：₱400–700"
+    },
+    {
+      "id": "cebu-d6-06",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "date": "2027-02-14",
+      "order": 6,
+      "time": "19:35",
+      "category": "航班",
+      "title": "JX784 起飛，22:25 到桃園",
+      "desc": null,
+      "mapQuery": null,
+      "placeId": null,
+      "links": [],
+      "key": true,
+      "note": "已付"
+    }
+  ],
+  "places": [
+    {
+      "id": "cebu-p-scuba-kings-academy",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Scuba Kings Academy",
+      "type": "潛水店",
+      "mapQuery": "Scuba Kings Academy Panglao",
+      "contacts": [
+        {
+          "type": "WhatsApp",
+          "value": "+63 945 618 7983"
+        },
+        {
+          "type": "Instagram",
+          "value": "skapanglao"
+        }
+      ],
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://www.divingpanglao.com/scuba-discovery"
+        }
+      ],
+      "note": "2/13 DSD・跟瘋猴同區\n離住處最近；可能要填醫療問卷。\n2026 年報價：₱3,500\n訊息範本（DSD）：\nHi! I'd like to book a Discover Scuba Diving session for 1 person on the morning of Feb 13, 2027.\nI'm staying at Mad Monkey Panglao. I fly out on Feb 14 at 19:35 – is a morning dive OK for that?\nPlease let me know the price, what's included, and how to pay the deposit. Thank you!"
+    },
+    {
+      "id": "cebu-p-freedive-academy-panglao",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Freedive Academy Panglao",
+      "type": "潛水店",
+      "mapQuery": "Freedive Academy Panglao",
+      "contacts": [
+        {
+          "type": "WhatsApp",
+          "value": "+1 555 706 6712"
+        },
+        {
+          "type": "電話",
+          "value": "+63 995 883 1534"
+        }
+      ],
+      "links": [
+        {
+          "label": "官網",
+          "url": "https://www.freediveacademy.com/home/"
+        }
+      ],
+      "note": "2/12 自潛・首選\n一日體驗約 US$225、初階課約 US$417。初階課幾乎天天開，標示有中文教練；評價樣本少，先用文字確認退款條件。\n2026 年報價：US$225\n訊息範本（自潛）：\nHi! I'm a solo traveler staying at Mad Monkey Panglao (Danao) from Feb 10–14, 2027.\nI'd like a freediving session with an instructor on Feb 12.\nI've done the AIDA 2 course but haven't passed yet – equalization at depth is my main issue (I'm practicing BTV/VTO hands-free).\nCould you tell me:\n1) price for a half-day / full-day coaching session (incl. gear, fees, pickup?)\n2) whether I could complete my AIDA 2 with you, and the cost\n3) deposit and cancellation policy\nThanks!\n（需確認）WhatsApp +1 555 開頭可能是虛構號碼，出發前再查"
+    },
+    {
+      "id": "cebu-p-blue-freedom-apnea",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Blue Freedom Apnea",
+      "type": "潛水店",
+      "mapQuery": "Relax Divers Resort Panglao",
+      "contacts": [
+        {
+          "type": "Email",
+          "value": "bluefreedomapnea@gmail.com"
+        },
+        {
+          "type": "Facebook",
+          "value": "facebook.com/bluefreedomapnea"
+        },
+        {
+          "type": "電話",
+          "value": "+63 960 885 5144"
+        }
+      ],
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://bluefreedomapnea.com/?p=9420"
+        }
+      ],
+      "note": "2/12 自潛・備選\nNapaling fun dive 含 GoPro，2 人成行，一個人要問能不能併團。\n2026 年報價：₱1,900"
+    },
+    {
+      "id": "cebu-p-sugbo-sentro-larsian",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Sugbo Sentro（原 Larsian）",
+      "type": "餐廳",
+      "mapQuery": "Sugbo Sentro Fuente Osmeña Cebu City",
+      "contacts": [],
+      "links": [],
+      "note": "宿霧・2/9 晚餐\n烤肉串、puso 飯包。\n2026 年報價：約 ₱150–300"
+    },
+    {
+      "id": "cebu-p-colon",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Colon 街小吃",
+      "type": "餐廳",
+      "mapQuery": "Colon Street Cebu City",
+      "contacts": [],
+      "links": [],
+      "note": "宿霧・Astrotel 旁\n炸物、天婦羅，每樣的價格。\n2026 年報價：₱10–50"
+    },
+    {
+      "id": "cebu-p-bohol-bee-farm",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Bohol Bee Farm",
+      "type": "餐廳",
+      "mapQuery": "Bohol Bee Farm Dauis",
+      "contacts": [],
+      "links": [],
+      "note": "Dauis・2/10 午餐\n有機料理、海景露台，離瘋猴近。\n2026 年報價：約 ₱400–700"
+    },
+    {
+      "id": "cebu-p-gavroche",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Gavroche",
+      "type": "餐廳",
+      "mapQuery": "Gavroche Alona Beach Panglao",
+      "contacts": [],
+      "links": [],
+      "note": "Alona・早餐\n菲式、法式早餐套餐，出海或上課前吃。\n2026 年報價：約 ₱135–300"
+    },
+    {
+      "id": "cebu-p-trudis",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Trudi's",
+      "type": "餐廳",
+      "mapQuery": "Trudi's Place Alona Beach Panglao",
+      "contacts": [],
+      "links": [],
+      "note": "Alona・晚餐\n菲式家常菜、海景、便宜啤酒。\n2026 年報價：約 ₱200–350"
+    },
+    {
+      "id": "cebu-p-alona-seaside-grill",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Alona Seaside Grill",
+      "type": "餐廳",
+      "mapQuery": "Alona Seaside Grill Panglao",
+      "contacts": [],
+      "links": [],
+      "note": "Alona・晚餐\n菲式烤肉，附近 Ging Gings、Pyramid 也是同價位。\n2026 年報價：₱200–300"
+    },
+    {
+      "id": "cebu-p-giuseppe",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Giuseppe",
+      "type": "餐廳",
+      "mapQuery": "Giuseppe Pizzeria Panglao",
+      "contacts": [],
+      "links": [],
+      "note": "Alona・2/13 午餐\n義式披薩、義大利麵，想換口味時去。\n2026 年報價：約 ₱300–500"
+    },
+    {
+      "id": "cebu-p-sm-city-cebu",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "SM City Cebu 美食街",
+      "type": "餐廳",
+      "mapQuery": "SM City Cebu",
+      "contacts": [],
+      "links": [],
+      "note": "宿霧・2/14 午餐\n離碼頭近，連鎖餐廳多。\n2026 年報價：約 ₱200–400"
+    },
+    {
+      "id": "cebu-p-taoyuan-t1",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "桃園機場 T1",
+      "type": "交通",
+      "mapQuery": "Taoyuan International Airport Terminal 1",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-mactan-airport",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "宿霧麥丹機場",
+      "type": "交通",
+      "mapQuery": "Mactan-Cebu International Airport",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-astrotel",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Astrotel 宿霧",
+      "type": "住宿",
+      "mapQuery": "Astrotel Cebu, 179 Osmeña Blvd, Cebu City",
+      "contacts": [],
+      "links": [],
+      "note": "最晚 23:30 辦入住"
+    },
+    {
+      "id": "cebu-p-cebu-pier1",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "宿霧 Pier 1 碼頭（OceanJet）",
+      "type": "交通",
+      "mapQuery": "Cebu Pier 1 OceanJet terminal",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-money-changer",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "碼頭兌換所",
+      "type": "其他",
+      "mapQuery": "Portside Money Changer Cebu Pier 1",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-mad-monkey",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "瘋猴 Mad Monkey 邦勞",
+      "type": "住宿",
+      "mapQuery": "Mad Monkey Panglao",
+      "contacts": [],
+      "links": [
+        {
+          "label": "官網",
+          "url": "https://madmonkeyhostels.com/panglao"
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "cebu-p-hinagdanan",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Hinagdanan 鐘乳石洞",
+      "type": "景點",
+      "mapQuery": "Hinagdanan Cave Dauis Bohol",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-alona-beach",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Alona Beach",
+      "type": "景點",
+      "mapQuery": "Alona Beach Panglao",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-balicasag",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Balicasag 島",
+      "type": "景點",
+      "mapQuery": "Balicasag Island",
+      "contacts": [],
+      "links": [
+        {
+          "label": "查最新價",
+          "url": "https://www.klook.com/activity/5616-island-hopping-bohol/"
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "cebu-p-virgin-island",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Virgin Island 沙洲",
+      "type": "景點",
+      "mapQuery": "Virgin Island Panglao Bohol",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-napaling",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Napaling 礁岩",
+      "type": "景點",
+      "mapQuery": "Napaling Reef Panglao",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-tarsier",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "眼鏡猴保護區",
+      "type": "景點",
+      "mapQuery": "Philippine Tarsier Sanctuary Corella Bohol",
+      "contacts": [],
+      "links": [
+        {
+          "label": "門票資訊",
+          "url": "https://bohol-philippines.com/attractions/tarsier-sanctuary-corella/"
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "cebu-p-chocolate-hills",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "巧克力山觀景台",
+      "type": "景點",
+      "mapQuery": "Chocolate Hills Complex Carmen Bohol",
+      "contacts": [],
+      "links": [
+        {
+          "label": "門票資訊",
+          "url": "https://bohol-philippines.com/chocolate-hills/"
+        }
+      ],
+      "note": "約 8:30–17:30 開放"
+    },
+    {
+      "id": "cebu-p-bilar-forest",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Bilar 人造森林",
+      "type": "景點",
+      "mapQuery": "Bilar Man-Made Forest",
+      "contacts": [],
+      "links": [],
+      "note": null
+    },
+    {
+      "id": "cebu-p-tagbilaran-port",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "name": "Tagbilaran 碼頭",
+      "type": "交通",
+      "mapQuery": "Tagbilaran City Tourist Port",
+      "contacts": [],
+      "links": [],
+      "note": null
+    }
+  ],
+  "expenses": [],
+  "checklistItems": [
+    {
+      "id": "cebu-c01",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "護照效期超過 6 個月",
+      "category": "現在～1 月底",
+      "order": 1,
+      "done": false
+    },
+    {
+      "id": "cebu-c02",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "台灣居留證 2/14 仍在效期內",
+      "category": "現在～1 月底",
+      "order": 2,
+      "done": false
+    },
+    {
+      "id": "cebu-c03",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "旅平險：涵蓋水肺、自潛、騎機車與海外急難救助",
+      "category": "現在～1 月底",
+      "order": 3,
+      "done": false
+    },
+    {
+      "id": "cebu-c04",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "小琉球考完後傳訊息給潛水店，12 月底前付訂金",
+      "category": "現在～1 月底",
+      "order": 4,
+      "done": false
+    },
+    {
+      "id": "cebu-c05",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "OceanJet 來回船票：約 1/11 開放就訂，最遲 2/3",
+      "category": "現在～1 月底",
+      "order": 5,
+      "done": false
+    },
+    {
+      "id": "cebu-c06",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "O Roaming 菲律賓方案，出發前一天先裝 eSIM",
+      "category": "現在～1 月底",
+      "order": 6,
+      "done": false
+    },
+    {
+      "id": "cebu-c07",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "手機裝好 Grab、Maxim，綁好信用卡",
+      "category": "現在～1 月底",
+      "order": 7,
+      "done": false
+    },
+    {
+      "id": "cebu-c08",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "銀行換 US$220 新版、無折痕的美金 100 元鈔",
+      "category": "現在～1 月底",
+      "order": 8,
+      "done": false
+    },
+    {
+      "id": "cebu-c09",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "etravel.gov.ph 填 eTravel（免費，其他網站都是詐騙），截圖 QR code",
+      "category": "出發前 72 小時（2/7–2/8）",
+      "order": 9,
+      "done": false
+    },
+    {
+      "id": "cebu-c10",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "船票印紙本，名字要和護照一致",
+      "category": "出發前 72 小時（2/7–2/8）",
+      "order": 10,
+      "done": false
+    },
+    {
+      "id": "cebu-c11",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "機票、住宿存離線截圖",
+      "category": "出發前 72 小時（2/7–2/8）",
+      "order": 11,
+      "done": false
+    },
+    {
+      "id": "cebu-c12",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "面鏡、呼吸管（已有）、長袖水母衣、珊瑚友善防曬、防水手機袋",
+      "category": "行李",
+      "order": 12,
+      "done": false
+    },
+    {
+      "id": "cebu-c13",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "泳衣 2 套、短袖短褲 4–5 套、薄外套、睡衣",
+      "category": "行李",
+      "order": 13,
+      "done": false
+    },
+    {
+      "id": "cebu-c14",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "拖鞋、可騎車的包頭鞋、帽子、太陽眼鏡",
+      "category": "行李",
+      "order": 14,
+      "done": false
+    },
+    {
+      "id": "cebu-c15",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "速乾毛巾、置物櫃鎖頭、耳塞、眼罩",
+      "category": "行李",
+      "order": 15,
+      "done": false
+    },
+    {
+      "id": "cebu-c16",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "止瀉藥、腸胃藥、止痛藥、過敏藥、OK 繃、優碘、防蚊液、暈船藥幾顆",
+      "category": "行李",
+      "order": 16,
+      "done": false
+    },
+    {
+      "id": "cebu-c17",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "行動電源、充電線（插座同台灣）",
+      "category": "行李",
+      "order": 17,
+      "done": false
+    },
+    {
+      "id": "cebu-c18",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "護照、居留證、國際駕照＋駕照正本、兩張信用卡分開放",
+      "category": "行李",
+      "order": 18,
+      "done": false
+    },
+    {
+      "id": "cebu-c19",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "機場換 US$20，碼頭兌換所換 US$200",
+      "category": "現金怎麼帶",
+      "order": 19,
+      "done": false
+    },
+    {
+      "id": "cebu-c20",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "船票、DSD、跳島團線上刷卡；現金留給車資、門票、吃飯、小費",
+      "category": "現金怎麼帶",
+      "order": 20,
+      "done": false
+    },
+    {
+      "id": "cebu-c21",
+      "tripId": "cebu-bohol-2027",
+      "updatedAt": "2026-11-29T00:00:00.000Z",
+      "deleted": false,
+      "text": "隨身只放當天的錢，其餘鎖在置物櫃",
+      "category": "現金怎麼帶",
+      "order": 21,
+      "done": false
+    }
+  ]
+}
