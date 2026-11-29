@@ -8,7 +8,7 @@
 //    裝好後 App 顯示「有新版本」，使用者按「更新」才切換（見 js/app.js）。
 // 4. 新版啟用時（activate），刪掉舊版本的快取。
 
-const VERSION = "2026-11-29-4";
+const VERSION = "2026-11-29-5";
 const CACHE = "tl-beta-" + VERSION;   // beta 的快取一律以 tl-beta- 開頭，不會動到正式版的快取
 
 const FILES = [
@@ -28,6 +28,7 @@ const FILES = [
   "./js/views/days.js",
   "./js/views/places.js",
   "./js/views/expenses.js",
+  "./js/views/checklist.js",
   "./icons/icon-192.png",
   "./icons/apple-touch-icon.png",
   "./icons/icon-512.png",

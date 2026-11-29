@@ -316,6 +316,33 @@ input, select {
 .form-actions .danger { color: var(--c-warn); }
 .form-actions [hidden] { display: none; }
 
+/* ---- 清單 ---- */
+.check-summary #check-edit { margin-left: auto; min-height: 36px; }
+#check-edit.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg); border-radius: 10px; padding: 3px; }
+.seg a { text-align: center; padding: 6px 0; border-radius: 8px; color: var(--muted); font-size: 14px; }
+.seg a.active { background: var(--surface); color: var(--ink); font-weight: 600; }
+.check-group { margin-bottom: 14px; }
+.check-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 6px; }
+.check-head h2 { font-size: 16px; }
+.check-head .muted { font-size: 13px; font-variant-numeric: tabular-nums; }
+.check-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.check-row {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 14px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px;
+}
+.check-row:first-child { border-top: 0; }
+.check-row input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; flex: none; accent-color: var(--accent); min-height: 0; padding: 0; }
+.check-row input:checked + span { color: var(--muted); text-decoration: line-through; }
+.check-row.editing { align-items: center; padding: 6px 8px 6px 14px; cursor: default; }
+.check-text { flex: 1; }
+.check-del { color: var(--c-warn); min-height: 40px; padding: 4px 10px; flex: none; }
+.check-add { display: flex; gap: 8px; padding: 8px 8px 8px 14px; border-top: 1px solid var(--line); }
+.check-add input { flex: 1; }
+.check-add button { min-height: 44px; flex: none; }
+.check-new-group { flex-wrap: wrap; border: 1px dashed var(--line); border-radius: var(--radius); padding: 10px; }
+.check-new-group input { flex: 1 1 140px; }
+
 /* ---- 底部分頁列 ---- */
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0;

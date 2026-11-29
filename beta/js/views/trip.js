@@ -1,19 +1,21 @@
 // views/trip.js：單趟旅行畫面。上方是旅程名稱，中間是分頁內容，底部固定 4 個分頁。
-// 「行程」→ views/days.js、「地點」→ views/places.js、「記帳」→ views/expenses.js；「清單」還是佔位畫面。
+// 每個分頁交給各自的檔案畫：
+//   行程 → views/days.js、地點 → views/places.js、記帳 → views/expenses.js、清單 → views/checklist.js
 // 網址：#/trip/<id>/<分頁>/<子項目>
-//   分頁是 days、places、expenses、checklist；子項目：days 是日期、places 是類型
+//   子項目：days 是日期、places 是類型、checklist 是 todo（只看未完成）
 
-import {get, countByTrip} from "../db.js";
+import {get} from "../db.js";
 import {esc, shortDate} from "../util.js";
 import {renderDays} from "./days.js";
 import {renderPlaces} from "./places.js";
 import {renderExpenses} from "./expenses.js";
+import {renderChecklist} from "./checklist.js";
 
 const TABS = [
   {key: "days", label: "行程", render: renderDays},
   {key: "places", label: "地點", render: renderPlaces},
   {key: "expenses", label: "記帳", render: renderExpenses},
-  {key: "checklist", label: "清單", store: "checklistItems", unit: "項清單"}
+  {key: "checklist", label: "清單", render: renderChecklist}
 ];
 
 export async function renderTrip(app, tripId, tabKey, sub) {
@@ -40,16 +42,5 @@ export async function renderTrip(app, tripId, tabKey, sub) {
            ${t.key === tab.key ? 'aria-current="page"' : ""}>${t.label}</a>`).join("")}
     </nav>`;
 
-  const content = app.querySelector("#tab-content");
-  if (tab.render) {
-    await tab.render(content, trip, sub);
-  } else {
-    const count = await countByTrip(tab.store, tripId);
-    content.innerHTML = `
-      <div class="placeholder">
-        <h2>${tab.label}</h2>
-        <p>尚未完成</p>
-        <p class="hint">已載入 ${count} ${tab.unit}</p>
-      </div>`;
-  }
+  await tab.render(app.querySelector("#tab-content"), trip, sub);
 }
