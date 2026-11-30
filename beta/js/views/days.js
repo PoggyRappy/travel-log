@@ -6,7 +6,7 @@
 // 編輯模式（按「編輯」打開）：
 //   - 「編輯這天」：改當天標題、摘要、提醒、注意事項
 //   - 每個項目旁有 ↑ ↓ 調順序；點項目打開表單修改（也能移到別天、刪除）
-//   - 最下面「＋ 新增行程」「依時間排序」
+//   - 最下面「＋ 新增行程」「依時間排序」「AI 整理」（見 ai-import.js）
 // 自動的部分：
 //   - 新增或改了時間（HH:MM）的項目，會自動插到當天正確的時間位置
 //   - 填的地點名稱和「地點」裡已有的一樣 → 自動連結；沒有 → 自動新增一個地點（類型依類別判斷）
@@ -23,6 +23,7 @@ import {getByTrip, put, remove} from "../db.js";
 import {esc, today, shortDate, daysBetween, parseDate, mapsUrl} from "../util.js";
 import {svg} from "../icons.js";
 import {priceHTML, parsePrice, formatPrice} from "../price.js";
+import {openAiDialog, timeSlot} from "../ai-import.js";
 
 // ---- 類別 → 圖示、顏色、自動新增地點時的地點類型 ----
 const CATEGORY = {
@@ -42,7 +43,6 @@ let editMode = false;   // 切換日期、分頁時保留編輯狀態
 
 // "08:30" 這種格式才算時間；「晚餐」「下午」不算，排序時保持原位
 const isClock = (t) => /^\d{1,2}:\d{2}$/.test(t || "");
-const clockKey = (t) => t.padStart(5, "0");
 
 // ---- 一個行程項目 ----
 function itemHTML(item, rates, first, last) {
@@ -195,6 +195,9 @@ export async function renderDays(el, trip, wanted) {
       <div class="edit-actions">
         <button type="button" id="add-item">${svg("plus")}新增行程</button>
         <button type="button" id="sort-time">依時間排序</button>
+      </div>
+      <div class="edit-actions">
+        <button type="button" id="ai-import" class="ai-btn">${svg("chat")}AI 整理（用 Claude 幫忙排）</button>
       </div>` : ""}
 
     ${plan?.notes?.length ? `
@@ -220,14 +223,10 @@ export async function renderDays(el, trip, wanted) {
     }
   }
 
-  // 把一個項目放進某天的正確位置：有時間（HH:MM）就插在第一個比它晚的時間前面；沒時間就放最後
+  // 把一個項目放進某天的正確位置：有時間（HH:MM）依時間插（規則見 ai-import.js 的 timeSlot）；沒時間就放最後
   function placeByTime(arr, item) {
     const rest = arr.filter((x) => x.id !== item.id);
-    let at = rest.length;
-    if (isClock(item.time)) {
-      const idx = rest.findIndex((x) => isClock(x.time) && clockKey(x.time) > clockKey(item.time));
-      if (idx >= 0) at = idx;
-    }
+    const at = isClock(item.time) ? timeSlot(rest, item.time) : rest.length;
     rest.splice(at, 0, item);
     return rest;
   }
@@ -380,6 +379,7 @@ export async function renderDays(el, trip, wanted) {
     if (t.closest("#edit-toggle")) { editMode = !editMode; return rerender(); }
     if (!editMode) return;
     if (t.closest("#add-item")) return openItem();
+    if (t.closest("#ai-import")) return openAiDialog(trip, () => rerender());
     if (t.closest("#edit-day")) {
       const d = dayForm.elements;
       d.title.value = plan?.title || "";

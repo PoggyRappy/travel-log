@@ -288,6 +288,15 @@ body.scrolling .fab.hide-on-scroll { opacity: 0; transform: translateY(12px) sca
   border: 1px solid var(--c-see); border-radius: 999px; padding: 0 8px;
 }
 
+/* ---- AI 整理 ---- */
+.ai-btn { color: var(--c-fly); gap: 6px; }
+.ai-steps { margin: 0; padding-left: 1.3em; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
+#ai-copy { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; }
+.ai-preview { font-size: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.ai-preview ul { margin: 6px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.ai-preview ul.warn { color: var(--c-warn); }
+#ai-fallback[hidden], #ai-apply[hidden] { display: none; }
+
 /* ---- 頁首：旅程名稱旁的編輯鉛筆 ---- */
 .title-row { display: flex; align-items: center; gap: 6px; }
 .title-row h1 { min-width: 0; }

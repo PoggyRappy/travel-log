@@ -31,6 +31,9 @@
 - [x] 手機正式版：刪掉舊圖示、重新加入主畫面，確認新圖示與第二輪功能
 - [x] 第三輪（只在 beta，sw 2026-11-30-2）：行程頁右下圓形「＋」直接進入編輯（變 ✓ 完成）；記帳改圓形「＋」、捲動時收起、頁面底部留白；旅程名稱旁鉛筆可改名稱、地區、出發／回程日，改出發日可勾「行程跟著移動」
 - [x] 第三輪搬到正式版（sw 2026-11-30-2）
+- [x] AI 整理（只在 beta，sw 2026-11-30-3）：行程編輯模式「AI 整理」→ 複製給 Claude 的指令（含目前行程、地點 id、格式、規則）→ 手機 Claude App 回 JSON → 貼回、預覽、確認匯入（`js/ai-import.js`）；不用 API 金鑰
+- [x] 修正：依時間插入時，沒有更晚的時間就排在最後一個較早時間的後面（12:30 不再排到「下午」後面）
+- [ ] 手機用真的 Claude App 試一次 AI 整理，再搬到正式版
 
 ## 已知問題
 - Claude 的內建瀏覽器不支援 service worker，離線和更新提示只能用手機測。
@@ -41,15 +44,17 @@
 - 地點座標來自 OpenStreetMap（Nominatim／Photon）。Sugbo Sentro、Bilar 人造森林等是 OSM 上的位置，和實際可能有幾十公尺差距。
 - Google 地圖導航一條路線最多 9 個中途點；沒裝 Google 地圖 App、用瀏覽器開時只有 3 個。
 - 改旅程出發日時，只移動每天的行程（dayPlans、itineraryItems）；記帳和清單提醒不會跟著移。
+- AI 整理匯入只會新增／修改行程、地點、每日提醒、清單，不刪資料、不動記帳；同名地點沿用舊的；結果要靠 Claude 回的 JSON 正確，匯入前一定先看預覽。
 - 「旅行期間自動跳到今天」還沒實際測過（要等 2/9 或改手機日期）。
 - Freedive Academy 的 WhatsApp「+1 555 706 6712」可能是虛構號碼，出發前要查證。
 - 專案放在 OneDrive 資料夾：兩台電腦同時開時，OneDrive 同步可能和 git 衝突。建議用 git push/pull 交換進度，不要靠 OneDrive。
 - 在這個中文 OneDrive 路徑下，Node 的 `fs.cpSync` 會讓程式直接結束，所以 `tools/release.js` 改用逐檔複製。
 
 ## 下一步
-1. 手機正式版確認第三輪（＋ 按鈕、捲動收起、編輯旅程與日期）
-2. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill
-3. 第二版其他功能：旅行日記（含照片）、潛水日誌、Firebase 同步
+1. 手機 beta 試 AI 整理：小紅書截圖或一句話 → Claude → 貼回匯入
+2. 確認後搬到正式版
+3. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill
+4. 以後想在 App 內直接呼叫 AI：要 Anthropic API 金鑰（存手機或 Cloudflare Worker 轉送），可沿用 ai-import.js 的指令與匯入邏輯
 
 ## 手機測試方法
 - iPhone：用 Safari 開網址 → 分享 → 加入主畫面
