@@ -178,7 +178,7 @@ export async function renderDays(el, trip, wanted) {
     <div class="day-head">
       <div class="day-head-row">
         <span class="day-date">${shortDate(date)}・第 ${dayNo} 天</span>
-        <button type="button" id="edit-toggle" class="small ${editMode ? "primary" : ""}">${editMode ? "完成" : "編輯"}</button>
+        ${editMode ? `<span class="edit-badge">編輯中</span>` : ""}
       </div>
       <h2>${esc(plan?.title || "（沒有標題）")}</h2>
       ${plan?.summary ? `<p>${esc(plan.summary)}</p>` : ""}
@@ -202,6 +202,9 @@ export async function renderDays(el, trip, wanted) {
         <summary>其他注意事項（${plan.notes.length}）</summary>
         <ul>${plan.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
       </details>` : ""}
+    <!-- 右下角固定按鈕：＋ 進入編輯，✓ 完成 -->
+    <button type="button" id="edit-toggle" class="fab round${editMode ? " done" : ""}"
+      aria-label="${editMode ? "完成編輯" : "編輯行程"}">${editMode ? svg("check") : svg("plus")}</button>
     ${itemFormHTML(dates, places)}
     ${dayFormHTML()}`;
 
