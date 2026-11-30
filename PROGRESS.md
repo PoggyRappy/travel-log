@@ -33,7 +33,7 @@
 - [x] 第三輪搬到正式版（sw 2026-11-30-2）
 - [x] AI 整理（只在 beta，sw 2026-11-30-3）：行程編輯模式「AI 整理」→ 複製給 Claude 的指令（含目前行程、地點 id、格式、規則）→ 手機 Claude App 回 JSON → 貼回、預覽、確認匯入（`js/ai-import.js`）；不用 API 金鑰
 - [x] 修正：依時間插入時，沒有更晚的時間就排在最後一個較早時間的後面（12:30 不再排到「下午」後面）
-- [ ] 手機用真的 Claude App 試一次 AI 整理，再搬到正式版
+- [x] AI 整理搬到正式版（sw 2026-11-30-3）
 
 ## 已知問題
 - Claude 的內建瀏覽器不支援 service worker，離線和更新提示只能用手機測。
@@ -51,10 +51,9 @@
 - 在這個中文 OneDrive 路徑下，Node 的 `fs.cpSync` 會讓程式直接結束，所以 `tools/release.js` 改用逐檔複製。
 
 ## 下一步
-1. 手機 beta 試 AI 整理：小紅書截圖或一句話 → Claude → 貼回匯入
-2. 確認後搬到正式版
-3. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill
-4. 以後想在 App 內直接呼叫 AI：要 Anthropic API 金鑰（存手機或 Cloudflare Worker 轉送），可沿用 ai-import.js 的指令與匯入邏輯
+1. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill
+2. 以後想在 App 內直接呼叫 AI：要 Anthropic API 金鑰（存手機或 Cloudflare Worker 轉送），可沿用 ai-import.js 的指令與匯入邏輯
+3. 第二版其他功能：旅行日記（含照片）、潛水日誌、Firebase 同步
 
 ## 手機測試方法
 - iPhone：用 Safari 開網址 → 分享 → 加入主畫面

@@ -14,7 +14,7 @@
 // 正式版管的範圍是整個 /travel-log/，也包含 /beta/，所以正式版要刻意不碰 /beta/ 底下的請求，
 // 也只讀寫自己的快取，兩邊才不會互相干擾。
 
-const VERSION = "2026-11-30-2";
+const VERSION = "2026-11-30-3";
 const IS_BETA = self.location.pathname.includes("/beta/");
 const PREFIX = IS_BETA ? "tl-beta-" : "tl-main-";
 const CACHE = PREFIX + VERSION;
@@ -30,6 +30,7 @@ const FILES = [
   "./js/icons.js",
   "./js/price.js",
   "./js/rates.js",
+  "./js/ai-import.js",
   "./js/db.js",
   "./js/seed.js",
   "./js/backup.js",
