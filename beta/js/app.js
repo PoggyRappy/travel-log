@@ -64,9 +64,22 @@ function setupServiceWorker() {
   });
 }
 
+// ---- 捲動時收起浮動按鈕 ----
+// 有 hide-on-scroll 的浮動按鈕（例如記帳的「＋」）：畫面在捲動時藏起來，停下來 0.6 秒後再出現，
+// 看明細時才不會擋到右邊的金額。用 <body> 上的 class 控制，CSS 負責淡出淡入。
+function setupScrollHide() {
+  let timer = null;
+  window.addEventListener("scroll", () => {
+    document.body.classList.add("scrolling");
+    clearTimeout(timer);
+    timer = setTimeout(() => document.body.classList.remove("scrolling"), 600);
+  }, {passive: true});
+}
+
 // ---- 啟動 ----
 async function start() {
   setupServiceWorker();
+  setupScrollHide();
   try {
     await seedIfEmpty();
     await patchFromSeed();   // 把初始資料新補的欄位（地點座標等）補進舊資料

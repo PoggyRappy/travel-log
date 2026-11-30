@@ -31,3 +31,10 @@ export function shortDate(s) {
 
 // Google 地圖搜尋連結（不需要 API 金鑰）
 export const mapsUrl = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+
+// "2027-02-09" 加 n 天（n 可以是負的）→ "YYYY-MM-DD"
+export function addDays(s, n) {
+  const d = parseDate(s);
+  d.setDate(d.getDate() + n);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}

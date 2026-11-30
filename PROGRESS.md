@@ -28,7 +28,9 @@
 - [x] 第二輪 4／5：清單項目可設提醒時間，「加到日曆」打開 Google 日曆新增活動（不同步打勾）
 - [x] 第二輪 5／5：「地點」改成「地圖」分頁：Leaflet＋OpenStreetMap，選日期顯示當天編號路線、Google 地圖導航整天路線、地址、官網、編輯地點（補座標、官網、電話）；初始資料補了 23 個地點的座標與地址
 - [x] 第二輪五項搬到正式版（sw 2026-11-30-1），正式版首頁圖示改用 icons/favicon-32.png
-- [ ] 手機正式版：刪掉舊圖示、重新加入主畫面，確認新圖示與第二輪功能
+- [x] 手機正式版：刪掉舊圖示、重新加入主畫面，確認新圖示與第二輪功能
+- [x] 第三輪（只在 beta，sw 2026-11-30-2）：行程頁右下圓形「＋」直接進入編輯（變 ✓ 完成）；記帳改圓形「＋」、捲動時收起、頁面底部留白；旅程名稱旁鉛筆可改名稱、地區、出發／回程日，改出發日可勾「行程跟著移動」
+- [ ] 手機確認 beta 第三輪，再搬到正式版
 
 ## 已知問題
 - Claude 的內建瀏覽器不支援 service worker，離線和更新提示只能用手機測。
@@ -38,15 +40,17 @@
 - 地圖要網路：Leaflet 從 unpkg 載入（SRI 檢查），底圖是 tile.openstreetmap.org；沒網路時只顯示清單。
 - 地點座標來自 OpenStreetMap（Nominatim／Photon）。Sugbo Sentro、Bilar 人造森林等是 OSM 上的位置，和實際可能有幾十公尺差距。
 - Google 地圖導航一條路線最多 9 個中途點；沒裝 Google 地圖 App、用瀏覽器開時只有 3 個。
+- 改旅程出發日時，只移動每天的行程（dayPlans、itineraryItems）；記帳和清單提醒不會跟著移。
 - 「旅行期間自動跳到今天」還沒實際測過（要等 2/9 或改手機日期）。
 - Freedive Academy 的 WhatsApp「+1 555 706 6712」可能是虛構號碼，出發前要查證。
 - 專案放在 OneDrive 資料夾：兩台電腦同時開時，OneDrive 同步可能和 git 衝突。建議用 git push/pull 交換進度，不要靠 OneDrive。
 - 在這個中文 OneDrive 路徑下，Node 的 `fs.cpSync` 會讓程式直接結束，所以 `tools/release.js` 改用逐檔複製。
 
 ## 下一步
-1. 手機正式版重新加入主畫面（新圖示），走一遍第二輪功能，匯出一份備份
-2. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill（地圖分頁按「編輯」貼座標）
-3. 第二版其他功能：旅行日記（含照片）、潛水日誌、Firebase 同步
+1. 手機在 beta 確認第三輪（＋ 按鈕、捲動收起、編輯旅程與日期）
+2. 確認後 `node tools/release.js` 搬到正式版
+3. 補 3 個沒座標的地點：Freedive Academy、Napaling 礁岩、Alona Seaside Grill
+4. 第二版其他功能：旅行日記（含照片）、潛水日誌、Firebase 同步
 
 ## 手機測試方法
 - iPhone：用 Safari 開網址 → 分享 → 加入主畫面

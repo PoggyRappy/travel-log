@@ -325,7 +325,7 @@ export async function renderExpenses(el, trip, _sub, message) {
     ${summaryHTML(trip, spend, exchanges)}
     ${categoriesHTML(trip, spend)}
     ${listHTML(list)}
-    <button type="button" class="fab" id="exp-add">${svg("plus")}記一筆</button>
+    <button type="button" class="fab round hide-on-scroll" id="exp-add" aria-label="記一筆">${svg("plus")}</button>
     ${formHTML(trip)}`;
 
   const dialog = el.querySelector("#exp-dialog");

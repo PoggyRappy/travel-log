@@ -273,7 +273,29 @@ button.copy { min-height: 32px; padding: 2px 12px; font-size: 13px; flex: none; 
   min-height: 52px; padding: 0 20px; gap: 6px; border-radius: 999px; border: 0;
   background: var(--accent); color: var(--on-accent); font-weight: 700;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  transition: opacity 0.2s, transform 0.2s;
 }
+/* 圓形「＋」：只有圖示 */
+.fab.round { width: 56px; height: 56px; min-height: 0; padding: 0; border-radius: 50%; }
+.fab.round .i { width: 26px; height: 26px; stroke-width: 2.4; }
+.fab.round.done { background: var(--c-see); }
+/* 捲動中收起（app.js 在捲動時給 <body> 加 scrolling） */
+body.scrolling .fab.hide-on-scroll { opacity: 0; transform: translateY(12px) scale(0.9); pointer-events: none; }
+/* 分頁內容最下面留空間，捲到底時最後一筆不會被「＋」蓋住 */
+#tab-content { padding-bottom: 72px; }
+.edit-badge {
+  font-size: 12px; font-weight: 600; color: var(--c-see);
+  border: 1px solid var(--c-see); border-radius: 999px; padding: 0 8px;
+}
+
+/* ---- 頁首：旅程名稱旁的編輯鉛筆 ---- */
+.title-row { display: flex; align-items: center; gap: 6px; }
+.title-row h1 { min-width: 0; }
+.icon-btn {
+  flex: none; min-height: 36px; width: 36px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.icon-btn .i { width: 17px; height: 17px; }
 
 /* ---- 記帳表單（從下方滑出的面板）---- */
 dialog.sheet {
