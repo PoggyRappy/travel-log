@@ -3,7 +3,7 @@
 // 流程：
 //   1. 「複製給 Claude 的指令」：把目前的行程（每天去哪、地點 id）、資料格式、規則整理成一段文字
 //   2. 你到 Claude App 貼上這段指令，再附上截圖、連結或想法；Claude 回一段 JSON
-//   3. 把 JSON 貼回來 →「預覽」列出會新增／修改哪些東西 →「確認匯入」才寫進資料庫
+//   3. 把 JSON 貼回來 →「預覽」列出每一筆（可以編輯、略過、另外加一筆行程）→「確認匯入」才寫進資料庫
 //
 // 匯入時的保護：
 //   - 只接受行程項目、地點、每日標題提醒、清單；不會刪資料、不動記帳和旅程設定
@@ -136,6 +136,8 @@ export async function prepareImport(trip, obj) {
   };
   const writes = {places: [], itineraryItems: [], dayPlans: [], checklistItems: []};
   const preview = [];
+  const status = {};   // 每筆是「新增」「修改」或「更新」，預覽卡片用
+  const info = [];     // 不需要處理、只是告知的事（例如同名地點沿用舊的）
   const warnings = [];
   const inRange = (d) => d >= trip.startDate && d <= trip.endDate;
   const newId = (prefix) => `${trip.id}-ai-${prefix}-${Math.random().toString(36).slice(2, 8)}`;
@@ -148,6 +150,7 @@ export async function prepareImport(trip, obj) {
     if (same && !has.places.has(p.id)) {
       idMap.set(p.id, same.id);
       preview.push(`地點「${p.name}」已經有了，沿用原本的`);
+      info.push(`地點「${p.name}」已經有了，沿用原本的`);
       continue;
     }
     const id = p.id || newId("p");
@@ -159,6 +162,7 @@ export async function prepareImport(trip, obj) {
       lat: typeof p.lat === "number" ? p.lat : old?.lat ?? null,
       lng: typeof p.lng === "number" ? p.lng : old?.lng ?? null
     });
+    status[id] = old ? "修改" : "新增";
     preview.push(`${old ? "修改" : "新增"}地點：${p.name}${typeof p.lat === "number" ? "" : "（沒有座標）"}`);
   }
   const knownPlace = (id) => has.places.has(id) || writes.places.some((p) => p.id === id);
@@ -178,6 +182,7 @@ export async function prepareImport(trip, obj) {
       key: !!it.key, order: old && old.date === it.date ? old.order : null
     };
     writes.itineraryItems.push(rec);
+    status[rec.id] = old ? "修改" : "新增";
     preview.push(`${old ? "修改" : "新增"}行程：${shortDate(it.date)} ${rec.time} ${rec.title}`);
   }
 
@@ -189,6 +194,7 @@ export async function prepareImport(trip, obj) {
     for (const k of ["title", "summary", "alert"]) if (d[k] !== undefined) rec[k] = d[k];
     if (Array.isArray(d.notes)) rec.notes = [...new Set([...(old?.notes || []), ...d.notes])];
     writes.dayPlans.push(rec);
+    status[rec.id] = "更新";
     preview.push(`更新 ${shortDate(rec.date)} 的標題／提醒／注意事項`);
   }
 
@@ -201,11 +207,12 @@ export async function prepareImport(trip, obj) {
       ...(old || {}), ...c, id: old ? old.id : (c.id || newId("c")), tripId: trip.id,
       category: c.category || "AI 建議", done: !!c.done, order: old?.order ?? ++maxOrder, remindAt: c.remindAt || null
     });
+    status[writes.checklistItems[writes.checklistItems.length - 1].id] = old ? "修改" : "新增";
     preview.push(`${old ? "修改" : "新增"}清單：${c.text}`);
   }
 
   if (!preview.length) throw new Error("JSON 裡沒有可以匯入的行程、地點或清單");
-  return {writes, preview, warnings, items};
+  return {writes, preview, warnings, items, status, info, existingPlaces: places};
 }
 
 // ---- 4. 寫入 ----
@@ -238,6 +245,8 @@ export async function applyImport(trip, prepared) {
 }
 
 // ---- 畫面：AI 整理面板 ----
+// 預覽後，每一筆是一張小卡片：可以「編輯」（展開小表單改內容）、「✕」略過（可復原），
+// 最下面可以「＋ 另外加一筆行程」。按「確認匯入」時，寫進 App 的是修改後的版本。
 export function openAiDialog(trip, onDone) {
   const dlg = document.createElement("dialog");
   dlg.className = "sheet";
@@ -265,6 +274,7 @@ export function openAiDialog(trip, onDone) {
   const $ = (s) => dlg.querySelector(s);
   const fail = (m) => { $("#ai-error").textContent = m; $("#ai-error").hidden = false; };
   let prepared = null;
+  let entries = [];   // 預覽卡片：{key, kind, rec, label, skip, editing}
 
   dlg.addEventListener("close", () => dlg.remove());
   $("[data-close]").onclick = () => dlg.close();
@@ -272,18 +282,15 @@ export function openAiDialog(trip, onDone) {
   // 先把指令準備好：iPhone Safari 要求「複製」在點下去的當下就執行，中間不能先去讀資料庫
   let promptText = "";
   const ready = buildPrompt(trip).then((t) => (promptText = t));
-
   $("#ai-copy").onclick = async () => {
     if (!promptText) await ready;
-    const text = promptText;
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(promptText);
       $("#ai-copy-msg").textContent = "已複製，打開 Claude App 貼上";
     } catch {
-      // 瀏覽器不讓複製：顯示文字讓使用者長按全選
       const ta = $("#ai-fallback");
       ta.hidden = false;
-      ta.value = text;
+      ta.value = promptText;
       ta.select();
       $("#ai-copy-msg").textContent = "請長按下面的文字，全選後複製";
     }
@@ -292,24 +299,174 @@ export function openAiDialog(trip, onDone) {
   // 貼上的內容一改，就要重新預覽
   $("textarea[name=reply]").oninput = () => {
     prepared = null;
+    entries = [];
     $("#ai-apply").hidden = true;
     $("#ai-preview").innerHTML = "";
+  };
+
+  // ---- 卡片 ----
+  const n = daysBetween(trip.startDate, trip.endDate);
+  const dates = Array.from({length: n + 1}, (_, i) => addDays(trip.startDate, i));
+  const KIND = {item: "行程", place: "地點", day: "每日提醒", check: "清單"};
+  let keySeq = 0;
+  const newPlaceIds = () => entries.filter((e) => e.kind === "place" && !e.skip).map((e) => e.rec.id);
+  const placeName = (id) => entries.find((e) => e.kind === "place" && e.rec.id === id)?.rec.name ||
+    prepared.existingPlaces.find((p) => p.id === id)?.name || "";
+
+  function summary(e) {
+    const r = e.rec;
+    if (e.kind === "item") return `${shortDate(r.date)} ${r.time || ""}　${r.title || "（沒有標題）"}`;
+    if (e.kind === "place") return `${r.name}${typeof r.lat === "number" ? "" : "（沒有座標）"}`;
+    if (e.kind === "day") return `${shortDate(r.date)}　${r.alert || "注意事項"}`;
+    return `${r.text}${r.remindAt ? `（提醒 ${shortDate(r.remindAt)}）` : ""}`;
+  }
+
+  const opt = (list, cur) => list.map(([v, t]) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(t)}</option>`).join("");
+  function editFormHTML(e) {
+    const r = e.rec;
+    const input = (name, label, value, attrs = "") =>
+      `<label class="field">${label}<input name="${name}" value="${esc(value ?? "")}" autocomplete="off" ${attrs}></label>`;
+    const area = (name, label, value) =>
+      `<label class="field">${label}<textarea name="${name}" rows="3">${esc(value ?? "")}</textarea></label>`;
+    let body = "";
+    if (e.kind === "item") {
+      const placeOpts = [["", "（不連地點）"],
+        ...newPlaceIds().map((id) => [id, `新：${placeName(id)}`]),
+        ...prepared.existingPlaces.map((p) => [p.id, p.name])];
+      body = `
+        <div class="field-row">
+          <label class="field">日期<select name="date">${opt(dates.map((d) => [d, shortDate(d)]), r.date)}</select></label>
+          ${input("time", "時間", r.time, 'placeholder="08:30 或 晚餐"')}
+        </div>
+        <label class="field">類別<select name="category">${opt(CATEGORIES.map((c) => [c, c]), r.category)}</select></label>
+        ${input("title", "標題", r.title)}
+        ${area("desc", "說明", r.desc)}
+        <label class="field">地點<select name="placeId">${opt(placeOpts, r.placeId || "")}</select></label>
+        ${input("note", "費用／備註", r.note, 'placeholder="2026 年報價：約 ₱150–300"')}`;
+    } else if (e.kind === "place") {
+      body = `
+        ${input("name", "名稱", r.name)}
+        <label class="field">類型<select name="type">${opt(PLACE_TYPES.map((t) => [t, t]), r.type)}</select></label>
+        ${input("address", "地址", r.address)}
+        ${area("note", "備註", r.note)}`;
+    } else if (e.kind === "day") {
+      body = `${area("alert", "提醒（紅框）", r.alert)}${area("notes", "注意事項（一行一則）", (r.notes || []).join("\n"))}`;
+    } else {
+      body = `${input("text", "內容", r.text)}${input("category", "分類", r.category)}
+        <label class="field">提醒日期<input type="date" name="remindAt" value="${esc(r.remindAt || "")}"></label>`;
+    }
+    return `<div class="ai-edit" data-key="${e.key}">${body}
+      <div class="ai-edit-actions"><button type="button" data-done="${e.key}" class="primary">好</button></div></div>`;
+  }
+
+  // 依目前的卡片狀態，重新算警告（日期超出範圍、連到被略過的地點）
+  function currentWarnings() {
+    const w = [];
+    const skipped = new Set(entries.filter((e) => e.kind === "place" && e.skip).map((e) => e.rec.id));
+    for (const e of entries) {
+      if (e.kind !== "item" || e.skip) continue;
+      if (e.rec.date < trip.startDate || e.rec.date > trip.endDate) w.push(`「${e.rec.title}」的日期不在旅程範圍內，會看不到`);
+      if (e.rec.placeId && skipped.has(e.rec.placeId)) w.push(`「${e.rec.title}」連到的地點被略過了，匯入後不會連到地點`);
+    }
+    return w;
+  }
+
+  function render() {
+    const active = entries.filter((e) => !e.skip).length;
+    $("#ai-preview").innerHTML = `
+      <div class="ai-preview">
+        <b>會匯入 ${active} 筆（可以先修改或略過）</b>
+        ${prepared.info.length ? `<ul>${prepared.info.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        <div class="ai-cards">
+          ${entries.map((e) => `
+            <div class="ai-card${e.skip ? " skipped" : ""}">
+              <div class="ai-card-row">
+                <span class="ai-tag">${e.label}${KIND[e.kind]}</span>
+                <span class="ai-sum">${esc(summary(e))}</span>
+                ${e.skip
+                  ? `<button type="button" class="small" data-undo="${e.key}">復原</button>`
+                  : `<button type="button" class="small" data-edit="${e.key}">${e.editing ? "收起" : "編輯"}</button>
+                     <button type="button" class="small icon-x" data-skip="${e.key}" aria-label="略過這筆">✕</button>`}
+              </div>
+              ${e.skip ? `<span class="hint">已略過</span>` : e.editing ? editFormHTML(e) : ""}
+            </div>`).join("")}
+        </div>
+        <button type="button" id="ai-add" class="small">＋ 另外加一筆行程</button>
+        ${(() => { const w = currentWarnings(); return w.length ? `<ul class="warn">${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""; })()}
+      </div>`;
+    $("#ai-apply").hidden = active === 0;
+  }
+
+  // 把展開中小表單的值寫回卡片資料
+  function saveEdit(key) {
+    const e = entries.find((x) => x.key === key);
+    const box = dlg.querySelector(`.ai-edit[data-key="${key}"]`);
+    if (!e || !box) return true;
+    const v = (name) => box.querySelector(`[name="${name}"]`)?.value.trim() ?? "";
+    const r = e.rec;
+    if (e.kind === "item") {
+      if (!v("title")) { fail("行程要有標題"); return false; }
+      const oldTime = r.time, oldDate = r.date;
+      Object.assign(r, {date: v("date"), time: v("time") || "—", category: v("category"), title: v("title"),
+        desc: v("desc") || null, note: v("note") || null, placeId: v("placeId") || null});
+      if (r.time !== oldTime || r.date !== oldDate) r.order = null;   // 時間或日期改了 → 重新依時間排
+      const p = r.placeId && (entries.find((x) => x.kind === "place" && x.rec.id === r.placeId)?.rec ||
+        prepared.existingPlaces.find((x) => x.id === r.placeId));
+      r.mapQuery = p ? (p.mapQuery || p.name) : r.mapQuery;
+    } else if (e.kind === "place") {
+      if (!v("name")) { fail("地點要有名稱"); return false; }
+      Object.assign(r, {name: v("name"), type: v("type"), address: v("address") || null, note: v("note") || null});
+    } else if (e.kind === "day") {
+      Object.assign(r, {alert: v("alert") || null, notes: v("notes").split("\n").map((x) => x.trim()).filter(Boolean)});
+    } else {
+      if (!v("text")) { fail("清單項目要有內容"); return false; }
+      Object.assign(r, {text: v("text"), category: v("category") || "AI 建議", remindAt: v("remindAt") || null});
+    }
+    $("#ai-error").hidden = true;
+    return true;
+  }
+
+  $("#ai-preview").onclick = (ev) => {
+    const t = ev.target;
+    const key = (attr) => Number(t.closest(`[${attr}]`)?.getAttribute(attr));
+    const find = (k) => entries.find((x) => x.key === k);
+    if (t.closest("[data-edit]")) {
+      const e = find(key("data-edit"));
+      if (e.editing && !saveEdit(e.key)) return;
+      e.editing = !e.editing;
+      return render();
+    }
+    if (t.closest("[data-done]")) {
+      const e = find(key("data-done"));
+      if (!saveEdit(e.key)) return;
+      e.editing = false;
+      return render();
+    }
+    if (t.closest("[data-skip]")) { const e = find(key("data-skip")); e.skip = true; e.editing = false; return render(); }
+    if (t.closest("[data-undo]")) { find(key("data-undo")).skip = false; return render(); }
+    if (t.closest("#ai-add")) {
+      entries.push({key: ++keySeq, kind: "item", label: "新增", skip: false, editing: true,
+        rec: {id: `${trip.id}-ai-i-${Math.random().toString(36).slice(2, 8)}`, tripId: trip.id, date: dates[0],
+          time: "", category: "景點", title: "", desc: null, mapQuery: null, placeId: null, links: [], key: false, note: null, order: null}});
+      render();
+      dlg.querySelector(`.ai-edit[data-key="${keySeq}"] [name="title"]`)?.focus();
+    }
   };
 
   $("#ai-check").onclick = async () => {
     $("#ai-error").hidden = true;
     try {
       prepared = await prepareImport(trip, parseReply($("textarea[name=reply]").value));
-      $("#ai-preview").innerHTML = `
-        <div class="ai-preview">
-          <b>會做這些變動：</b>
-          <ul>${prepared.preview.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-          ${prepared.warnings.length ? `<ul class="warn">${prepared.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
-        </div>`;
-      $("#ai-apply").hidden = false;
+      const {writes, status} = prepared;
+      const toEntries = (list, kind) => list.map((rec) => ({key: ++keySeq, kind, rec, label: status[rec.id] || "新增", skip: false, editing: false}));
+      entries = [...toEntries(writes.itineraryItems, "item"), ...toEntries(writes.places, "place"),
+        ...toEntries(writes.dayPlans, "day"), ...toEntries(writes.checklistItems, "check")];
+      render();
     } catch (err) {
       prepared = null;
+      entries = [];
       $("#ai-apply").hidden = true;
+      $("#ai-preview").innerHTML = "";
       fail(err.message);
     }
   };
@@ -317,7 +474,13 @@ export function openAiDialog(trip, onDone) {
   $("#ai-form").onsubmit = async (ev) => {
     ev.preventDefault();
     if (!prepared) return fail("請先按「預覽」");
-    await applyImport(trip, prepared);
+    // 還開著的小表單先存起來
+    for (const e of entries) if (e.editing && !e.skip && !saveEdit(e.key)) return;
+    const keep = (kind) => entries.filter((e) => e.kind === kind && !e.skip).map((e) => e.rec);
+    const skippedPlaces = new Set(entries.filter((e) => e.kind === "place" && e.skip).map((e) => e.rec.id));
+    const items = keep("item").map((r) => (r.placeId && skippedPlaces.has(r.placeId) ? {...r, placeId: null} : r));
+    if (!items.length && !keep("place").length && !keep("day").length && !keep("check").length) return fail("全部都略過了，沒有要匯入的");
+    await applyImport(trip, {...prepared, writes: {itineraryItems: items, places: keep("place"), dayPlans: keep("day"), checklistItems: keep("check")}});
     dlg.close();
     onDone?.(prepared);
   };
