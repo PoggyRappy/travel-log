@@ -5,3 +5,7 @@ desktop.ini
 
 # Claude Code 個人設定
 .claude/settings.local.json
+
+# 個人資料，不放上公開的 repo
+claude-project/
+data/AI整理.txt

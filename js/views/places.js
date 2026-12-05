@@ -18,9 +18,9 @@
 // 網址：#/trip/<id>/places 全部；#/trip/<id>/places/2027-02-10 某一天
 
 import {getByTrip, put} from "../db.js";
-import {esc, shortDate, mapsUrl, today, daysBetween, parseDate} from "../util.js";
+import {esc, shortDate, mapsUrl, today, daysBetween, parseDate, extractLinks, isLong, linkLabel} from "../util.js";
 import {svg} from "../icons.js";
-import {parsePrice, priceHTML} from "../price.js";
+import {parsePrice, priceShortHTML, priceDetailText} from "../price.js";
 
 // 類型的顯示順序、圖示、顏色（顏色對應 app.css 的 --c-xxx）
 const TYPES = [
@@ -90,49 +90,67 @@ const hasGeo = (p) => typeof p.lat === "number" && typeof p.lng === "number";
 const gmapsQuery = (p) => p.mapQuery || p.name;
 
 // ---- 一張地點卡片（no：當天第幾站）----
+// 平常只顯示：圖示（或站號）、名稱、會去的日期、一行地址，以及一排小按鈕。
+// 備註、聯絡方式的號碼、訊息範本收在「詳細」裡，點卡片才展開（有詳細的右邊會顯示 ⋯）。
+// 備註裡的網址會被拿出來，變成顯示網站名稱的按鈕。
 function cardHTML(place, days, trip, no) {
   const t = typeOf(place.type);
   const note = splitNote(place.note);
   const base = "#/trip/" + encodeURIComponent(trip.id) + "/places/";
+  // 備註每一行的網址都抽出來
+  const noteLinks = [];
+  const noteLines = note.lines.map((l) => {
+    const x = extractLinks(l);
+    for (const k of x.links) if (!noteLinks.some((n) => n.url === k.url)) noteLinks.push(k);
+    return x.text;
+  }).filter(Boolean);
+  const allLinks = [...(place.links || [])];
+  for (const k of noteLinks) if (!allLinks.some((l) => l.url === k.url)) allLinks.push(k);
+
   const buttons = [
-    `<a class="pill" href="${mapsUrl(gmapsQuery(place))}" target="_blank" rel="noopener">${svg("pin")}Google 地圖</a>`,
-    hasGeo(place) ? `<button type="button" class="pill" data-focus="${esc(place.id)}">在地圖上看</button>` : "",
-    ...(place.links || []).map((l) =>
-      `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${svg("ext")}${esc(l.label)}</a>`),
+    note.price ? priceShortHTML(note.price) : "",
+    `<a class="pill" href="${mapsUrl(gmapsQuery(place))}" target="_blank" rel="noopener">${svg("pin")}地圖</a>`,
+    hasGeo(place) ? `<button type="button" class="pill icon-only" data-focus="${esc(place.id)}" aria-label="在上面的地圖顯示">${svg("see")}</button>` : "",
+    ...allLinks.map((l) =>
+      `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${svg("ext")}${esc(linkLabel(l))}</a>`),
     ...(place.contacts || []).map((c) => {
       const l = contactLink(c);
-      return l ? `<a class="pill" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${svg(l.icon)}${esc(l.label)}</a>` : "";
-    }),
-    note.price ? priceHTML(note.price, trip.rates) : ""
+      return l ? `<a class="pill icon-only" href="${esc(l.href)}" ${l.href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""} aria-label="${esc(l.label)}">${svg(l.icon)}</a>` : "";
+    })
   ].join("");
   const contacts = (place.contacts || []).map((c) => `
     <div class="contact">
       <span><span class="muted">${esc(c.type)}</span> ${esc(c.value)}</span>
       <button type="button" class="copy" data-copy="${esc(c.value)}">複製</button>
     </div>`).join("");
+  const detail = [
+    place.address && isLong(place.address) ? `<p>${esc(place.address)}</p>` : "",
+    note.price ? `<p>${esc(priceDetailText(note.price, trip.rates))}</p>` : "",
+    ...noteLines.map((l) => `<p class="${l.startsWith("（需確認）") ? "check" : ""}">${esc(l)}</p>`),
+    contacts,
+    ...note.templates.map((tp) => `
+      <details class="template">
+        <summary>訊息範本：${esc(tp.title)}</summary>
+        <button type="button" class="copy" data-copy="${esc(tp.body)}">複製全文</button>
+        <pre>${esc(tp.body)}</pre>
+      </details>`)
+  ].filter(Boolean).join("");
 
   return `
-    <article class="place" data-id="${esc(place.id)}" style="--c: var(--c-${t.color})">
+    <article class="place${detail ? " has-more" : ""}" data-id="${esc(place.id)}" style="--c: var(--c-${t.color})">
       <div class="place-head">
         <span class="stop-ico">${no ? `<b class="stop-no">${no}</b>` : svg(t.icon)}</span>
         <div class="place-title">
           <h3>${esc(place.name)}</h3>
-          ${place.address ? `<div class="place-addr">${esc(place.address)}</div>`
+          ${place.address ? `<div class="place-addr one-line">${esc(place.address)}</div>`
             : `<div class="place-addr muted">${hasGeo(place) ? "" : "沒有座標・"}還沒有地址</div>`}
           ${days.length ? `<div class="place-days">${days.map((d) => `<a href="${base}${d}">${shortDate(d)}</a>`).join("")}</div>` : ""}
         </div>
+        ${detail ? `<span class="more-dot" aria-hidden="true">⋯</span>` : ""}
         <button type="button" class="small" data-edit="${esc(place.id)}">編輯</button>
       </div>
       <div class="stop-actions">${buttons}</div>
-      ${note.lines.length ? `<div class="place-note">${note.lines.map((l) =>
-        `<p class="${l.startsWith("（需確認）") ? "check" : ""}">${esc(l)}</p>`).join("")}</div>` : ""}
-      ${contacts}
-      ${note.templates.map((tp) => `
-        <details class="template">
-          <summary>訊息範本：${esc(tp.title)}</summary>
-          <button type="button" class="copy" data-copy="${esc(tp.body)}">複製全文</button>
-          <pre>${esc(tp.body)}</pre>
-        </details>`).join("")}
+      ${detail ? `<div class="place-detail">${detail}</div>` : ""}
     </article>`;
 }
 
@@ -346,6 +364,12 @@ export async function renderPlaces(el, trip, wanted) {
       return;
     }
     const btn = t.closest("button.copy");
+    if (!btn) {
+      // 點卡片展開／收起詳細（點到按鈕、連結、日期、訊息範本時不算）
+      const card = t.closest(".place.has-more");
+      if (card && !t.closest("a, button, details, input")) card.classList.toggle("open");
+      return;
+    }
     if (btn) {
       const old = btn.textContent;
       try {

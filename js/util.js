@@ -38,3 +38,32 @@ export function addDays(s, n) {
   d.setDate(d.getDate() + n);
   return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
 }
+
+// ---- 精簡顯示用 ----
+// 文字「長」的定義：超過 20 個字或有換行 → 預設收起來，點了才展開
+export const isLong = (s) => !!s && (s.length > 20 || s.includes("\n"));
+
+// 從文字裡抽出網址：網址變成按鈕，文字裡拿掉；「資料來源：」這種只剩標題的行也一起拿掉
+// 回傳 {text, links:[{label, url}]}，label 是網站名稱（例如 jollibee.com.ph）
+const URL_RE = /https?:\/\/[^\s<>"'）)」，、]+/g;
+export function extractLinks(text) {
+  const links = [];
+  if (!text) return {text: "", links};
+  const cleaned = text.replace(URL_RE, (url) => {
+    url = url.replace(/[.,;:]+$/, "");
+    if (!links.some((l) => l.url === url)) links.push({label: hostOf(url), url});
+    return "";
+  });
+  const lines = cleaned.split("\n")
+    .map((l) => l.replace(/[\s，,]*(資料)?來源\s*[：:]?\s*$/, "").trim())   // 句尾剩下的「來源：」拿掉
+    .filter((l) => l && !/^(資料)?來源\s*[：:]?\s*$/.test(l));
+  return {text: lines.join("\n").replace(/[ \t]+([，。、）])/g, "$1").trim(), links};
+}
+
+// 網址 → 網站名稱（拿掉 www.）
+export function hostOf(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return "連結"; }
+}
+
+// 連結按鈕的文字：短的（官網、查最新價）照用，太長就改用網站名稱
+export const linkLabel = (l) => (l.label && l.label.length <= 6 ? l.label : hostOf(l.url));

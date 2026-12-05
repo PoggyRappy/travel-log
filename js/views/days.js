@@ -20,9 +20,9 @@
 //   沒有日期時：旅行期間跳到今天，其他時候顯示第一天
 
 import {getByTrip, put, remove} from "../db.js";
-import {esc, today, shortDate, daysBetween, parseDate, mapsUrl} from "../util.js";
+import {esc, today, shortDate, daysBetween, parseDate, mapsUrl, extractLinks, isLong, linkLabel} from "../util.js";
 import {svg} from "../icons.js";
-import {priceHTML, parsePrice, formatPrice} from "../price.js";
+import {parsePrice, formatPrice, priceShortHTML, priceDetailText} from "../price.js";
 import {openAiDialog, timeSlot} from "../ai-import.js";
 
 // ---- 類別 → 圖示、顏色、自動新增地點時的地點類型 ----
@@ -44,18 +44,32 @@ let editMode = false;   // 切換日期、分頁時保留編輯狀態
 // "08:30" 這種格式才算時間；「晚餐」「下午」不算，排序時保持原位
 const isClock = (t) => /^\d{1,2}:\d{2}$/.test(t || "");
 
-// ---- 一個行程項目 ----
+// ---- 一個行程項目（精簡顯示）----
+// 平常只顯示：類別圖示、時間、標題、短說明，以及一排小按鈕（報價、地圖、連結）。
+// 長說明、台幣換算、長備註收在「詳細」裡，點一下這筆才展開（有詳細的會在右邊顯示 ⋯）。
+// 說明和備註裡的網址會被拿出來，變成顯示網站名稱的按鈕。
 function itemHTML(item, rates, first, last) {
   const cat = catOf(item.category);
+  const desc = extractLinks(item.desc);
+  const isPrice = !!parsePrice(item.note);
+  const note = isPrice ? {text: "", links: []} : extractLinks(item.note);
+  const linkPill = (l) => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${svg("ext")}${esc(linkLabel(l))}</a>`;
   const actions = [
-    priceHTML(item.note, rates),
+    priceShortHTML(item.note),
     item.mapQuery
-      ? `<a class="pill" href="${mapsUrl(item.mapQuery)}" target="_blank" rel="noopener">${svg("pin")}地圖</a>` : "",
-    ...(item.links || []).map((l) =>
-      `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${svg("ext")}${esc(l.label)}</a>`)
+      ? `<a class="pill icon-only" href="${mapsUrl(item.mapQuery)}" target="_blank" rel="noopener" aria-label="Google 地圖">${svg("pin")}</a>` : "",
+    ...(item.links || []).map(linkPill),
+    ...desc.links.filter((l) => !(item.links || []).some((x) => x.url === l.url)).map(linkPill),
+    ...note.links.map(linkPill)
   ].join("");
+  const detail = [
+    isLong(desc.text) ? desc.text : "",
+    isPrice ? priceDetailText(item.note, rates) : "",
+    note.text && isLong(note.text) ? note.text : ""
+  ].filter(Boolean);
+  const more = detail.length > 0 && !editMode;
   return `
-    <li class="stop${item.key ? " key" : ""}${editMode ? " editable" : ""}" data-id="${esc(item.id)}" style="--c: var(--c-${cat.color})">
+    <li class="stop${item.key ? " key" : ""}${editMode ? " editable" : ""}${more ? " has-more" : ""}" data-id="${esc(item.id)}" style="--c: var(--c-${cat.color})">
       <span class="stop-ico" title="${esc(item.category)}">${svg(cat.icon)}</span>
       <div class="stop-body">
         <div class="stop-row">
@@ -63,9 +77,11 @@ function itemHTML(item, rates, first, last) {
           <span class="stop-title">${esc(item.title)}</span>
           ${item.key ? `<span class="badge">重點</span>` : ""}
         </div>
-        ${item.desc ? `<div class="stop-desc">${esc(item.desc)}</div>` : ""}
+        ${desc.text && !isLong(desc.text) ? `<div class="stop-desc">${esc(desc.text)}</div>` : ""}
         ${actions && !editMode ? `<div class="stop-actions">${actions}</div>` : ""}
+        ${more ? `<div class="stop-detail">${detail.map((d) => `<p>${esc(d)}</p>`).join("")}</div>` : ""}
       </div>
+      ${more ? `<span class="more-dot" aria-hidden="true">⋯</span>` : ""}
       ${editMode ? `
         <div class="move">
           <button type="button" data-move="-1" aria-label="往上" ${first ? "disabled" : ""}>↑</button>
@@ -377,7 +393,12 @@ export async function renderDays(el, trip, wanted) {
     const t = ev.target;
     if (t.closest("[data-close]")) return t.closest("dialog").close();
     if (t.closest("#edit-toggle")) { editMode = !editMode; return rerender(); }
-    if (!editMode) return;
+    if (!editMode) {
+      // 一般模式：點一筆行程展開／收起詳細（點到按鈕、連結時不算）
+      const st = t.closest(".stop.has-more");
+      if (st && !t.closest("a, button")) st.classList.toggle("open");
+      return;
+    }
     if (t.closest("#add-item")) return openItem();
     if (t.closest("#ai-import")) return openAiDialog(trip, () => rerender());
     if (t.closest("#edit-day")) {

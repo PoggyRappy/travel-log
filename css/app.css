@@ -288,6 +288,24 @@ body.scrolling .fab.hide-on-scroll { opacity: 0; transform: translateY(12px) sca
   border: 1px solid var(--c-see); border-radius: 999px; padding: 0 8px;
 }
 
+/* ---- 精簡顯示：長文字收起來，點了才展開 ---- */
+.stop.has-more { grid-template-columns: 36px 1fr auto; cursor: pointer; }
+.stop-detail, .place-detail { display: none; }
+.stop.open .stop-detail, .place.open .place-detail {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line);
+}
+.stop-detail p, .place-detail p { margin: 0; font-size: 14px; color: var(--muted); white-space: pre-line; }
+.place-detail p.check { color: var(--c-warn); }
+.more-dot { color: var(--muted); font-size: 18px; line-height: 1; align-self: start; padding: 2px 2px 0; }
+.stop.open .more-dot, .place.open .more-dot { color: var(--accent); }
+.place.has-more { cursor: pointer; }
+.pill.icon-only { padding: 3px 9px; }
+.pill.icon-only .i { width: 16px; height: 16px; }
+.pill.price .i { width: 14px; height: 14px; }
+.place-addr.one-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.place-title { min-width: 0; }
+
 /* ---- AI 整理 ---- */
 .ai-btn { color: var(--c-fly); gap: 6px; }
 .ai-steps { margin: 0; padding-left: 1.3em; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
